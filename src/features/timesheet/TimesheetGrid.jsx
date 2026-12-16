@@ -303,6 +303,8 @@ export default function TimesheetGrid({
                             <TimesheetCell
                               entry={entry}
                               employeeId={emp.id}
+                              employeeName={emp.full_name}
+                              employeeCode={emp.employee_code}
                               periodId={period.id}
                               rowType="work"
                               day={d.day}
@@ -345,6 +347,8 @@ export default function TimesheetGrid({
                             <TimesheetCell
                               entry={entry}
                               employeeId={emp.id}
+                              employeeName={emp.full_name}
+                              employeeCode={emp.employee_code}
                               periodId={period.id}
                               rowType="overtime"
                               day={d.day}

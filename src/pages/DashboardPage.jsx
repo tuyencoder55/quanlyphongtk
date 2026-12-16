@@ -17,7 +17,8 @@ import {
   User,
   Shield,
   CheckCircle2,
-  Calendar
+  Calendar,
+  UtensilsCrossed
 } from 'lucide-react'
 import toast from 'react-hot-toast'
 
@@ -171,13 +172,13 @@ export default function DashboardPage() {
           border: 'border-emerald-500/20',
         },
         {
-          title: 'Quyền Hạn Của Bạn',
-          value: 'Quản Trị Viên',
-          desc: 'Toàn quyền quản lý',
-          icon: ShieldCheck,
-          color: 'text-amber-400',
-          bg: 'bg-amber-500/10',
-          border: 'border-amber-500/20',
+          title: 'Trạng Thái Kỳ Công',
+          value: loading ? '...' : period ? 'Đã mở kỳ' : 'Chưa tạo kỳ',
+          desc: period ? 'Sẵn sàng chấm công & tăng ca' : 'Vào Bảng Chấm Công để tạo kỳ',
+          icon: CheckCircle2,
+          color: period ? 'text-emerald-400' : 'text-amber-400',
+          bg: period ? 'bg-emerald-500/10' : 'bg-amber-500/10',
+          border: period ? 'border-emerald-500/20' : 'border-amber-500/20',
         },
       ]
     : [
@@ -273,78 +274,101 @@ export default function DashboardPage() {
       )}
 
       {/* Lối tắt nghiệp vụ chính */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        {/* Lối tắt Bảng chấm công */}
-        <Link
-          to="/timesheet"
-          className="group bg-card border border-border/70 hover:border-primary/50 rounded-xl p-5 transition-all shadow-sm flex flex-col justify-between"
-        >
-          <div className="flex items-start justify-between">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-blue-500/10 border border-blue-500/20 text-blue-400 flex items-center justify-center group-hover:scale-105 transition-transform">
+      <div className="space-y-2.5">
+        <h3 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground px-0.5">
+          Truy cập nhanh
+        </h3>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+          {/* Lối tắt Bảng chấm công */}
+          <Link
+            to="/timesheet"
+            className="group bg-card border border-border/70 hover:border-primary/50 rounded-xl p-4 transition-all shadow-sm flex items-start justify-between gap-3"
+          >
+            <div className="flex items-center gap-3 min-w-0">
+              <div className="w-10 h-10 rounded-xl bg-blue-500/10 border border-blue-500/20 text-blue-400 flex items-center justify-center shrink-0">
                 <FileSpreadsheet className="w-5 h-5" />
               </div>
-              <div>
+              <div className="min-w-0">
                 <h4 className="font-semibold text-sm text-foreground group-hover:text-primary transition-colors">
                   Bảng Chấm Công
                 </h4>
-                <p className="text-xs text-muted-foreground">
+                <p className="text-xs text-muted-foreground truncate">
                   {isAdmin 
-                    ? `Theo dõi & duyệt giờ công toàn phòng tháng ${currentMonth}/${currentYear}`
-                    : `Đối chiếu ngày công và các mã phép của bạn tháng ${currentMonth}/${currentYear}`}
+                    ? `Theo dõi & duyệt giờ công tháng ${currentMonth}/${currentYear}`
+                    : `Đối chiếu ngày công và mã phép tháng ${currentMonth}/${currentYear}`}
                 </p>
               </div>
             </div>
-            <ArrowUpRight className="w-4 h-4 text-muted-foreground group-hover:text-primary transition-colors" />
-          </div>
-        </Link>
+            <ArrowUpRight className="w-4 h-4 text-muted-foreground group-hover:text-primary transition-colors shrink-0 mt-0.5" />
+          </Link>
 
-        {/* Lối tắt Đề Nghị Tăng Ca (Dành cho Member) HOẶC Quản Lý Nhân Viên (Dành cho Admin) */}
-        {!isAdmin ? (
+          {/* Lối tắt Đề Nghị Tăng Ca */}
           <Link
             to="/overtime"
-            className="group bg-card border border-border/70 hover:border-primary/50 rounded-xl p-5 transition-all shadow-sm flex flex-col justify-between"
+            className="group bg-card border border-border/70 hover:border-primary/50 rounded-xl p-4 transition-all shadow-sm flex items-start justify-between gap-3"
           >
-            <div className="flex items-start justify-between">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-400 flex items-center justify-center group-hover:scale-105 transition-transform">
-                  <Clock className="w-5 h-5" />
-                </div>
-                <div>
-                  <h4 className="font-semibold text-sm text-foreground group-hover:text-primary transition-colors">
-                    Giấy Đề Nghị Tăng Ca
-                  </h4>
-                  <p className="text-xs text-muted-foreground">
-                    Xem chi tiết các ca làm thêm, in phiếu hoặc xuất file Excel cá nhân
-                  </p>
-                </div>
+            <div className="flex items-center gap-3 min-w-0">
+              <div className="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-400 flex items-center justify-center shrink-0">
+                <Clock className="w-5 h-5" />
               </div>
-              <ArrowUpRight className="w-4 h-4 text-muted-foreground group-hover:text-primary transition-colors" />
+              <div className="min-w-0">
+                <h4 className="font-semibold text-sm text-foreground group-hover:text-primary transition-colors">
+                  Giấy Đề Nghị Tăng Ca
+                </h4>
+                <p className="text-xs text-muted-foreground truncate">
+                  {isAdmin
+                    ? 'Nhập ca tăng ca, quét AI, in hàng loạt A4 & xuất Excel'
+                    : 'Xem chi tiết các ca làm thêm, in phiếu hoặc xuất Excel'}
+                </p>
+              </div>
             </div>
+            <ArrowUpRight className="w-4 h-4 text-muted-foreground group-hover:text-primary transition-colors shrink-0 mt-0.5" />
           </Link>
-        ) : (
+
+          {/* Lối tắt Biểu Báo Cơm */}
           <Link
-            to="/employees"
-            className="group bg-card border border-border/70 hover:border-primary/50 rounded-xl p-5 transition-all shadow-sm flex flex-col justify-between"
+            to="/meal-report"
+            className="group bg-card border border-border/70 hover:border-primary/50 rounded-xl p-4 transition-all shadow-sm flex items-start justify-between gap-3"
           >
-            <div className="flex items-start justify-between">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 flex items-center justify-center group-hover:scale-105 transition-transform">
+            <div className="flex items-center gap-3 min-w-0">
+              <div className="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
+                <UtensilsCrossed className="w-5 h-5" />
+              </div>
+              <div className="min-w-0">
+                <h4 className="font-semibold text-sm text-foreground group-hover:text-primary transition-colors">
+                  Biểu Báo Cơm Hàng Ngày
+                </h4>
+                <p className="text-xs text-muted-foreground truncate">
+                  Báo cơm trưa & chiều theo tháng, tự động lưu Cloud & in A4
+                </p>
+              </div>
+            </div>
+            <ArrowUpRight className="w-4 h-4 text-muted-foreground group-hover:text-primary transition-colors shrink-0 mt-0.5" />
+          </Link>
+
+          {/* Lối tắt Quản Lý Nhân Viên (chỉ Admin) */}
+          {isAdmin && (
+            <Link
+              to="/employees"
+              className="group bg-card border border-border/70 hover:border-primary/50 rounded-xl p-4 transition-all shadow-sm flex items-start justify-between gap-3"
+            >
+              <div className="flex items-center gap-3 min-w-0">
+                <div className="w-10 h-10 rounded-xl bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 flex items-center justify-center shrink-0">
                   <UserPlus className="w-5 h-5" />
                 </div>
-                <div>
+                <div className="min-w-0">
                   <h4 className="font-semibold text-sm text-foreground group-hover:text-primary transition-colors">
                     Quản Lý Nhân Viên
                   </h4>
-                  <p className="text-xs text-muted-foreground">
-                    Thêm mới, chỉnh sửa thông tin & tên chữ Hán nhân sự
+                  <p className="text-xs text-muted-foreground truncate">
+                    Thêm mới, sửa thông tin song ngữ & tài khoản nhân sự
                   </p>
                 </div>
               </div>
-              <ArrowUpRight className="w-4 h-4 text-muted-foreground group-hover:text-primary transition-colors" />
-            </div>
-          </Link>
-        )}
+              <ArrowUpRight className="w-4 h-4 text-muted-foreground group-hover:text-primary transition-colors shrink-0 mt-0.5" />
+            </Link>
+          )}
+        </div>
       </div>
     </div>
   )

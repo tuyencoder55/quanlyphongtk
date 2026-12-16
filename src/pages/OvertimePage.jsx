@@ -359,215 +359,215 @@ export default function OvertimePage() {
 
   return (
     <div className="space-y-4 max-w-[1700px] mx-auto">
-      {/* THANH CÔNG CỤ ĐIỀU KHIỂN - TẤT CẢ NẰM TRÊN 1 HÀNG */}
-      <div className="no-print bg-card border border-border/70 rounded-2xl px-4 py-2.5 shadow-sm flex items-center justify-between gap-3 overflow-x-auto flex-nowrap">
-        {/* Bộ lọc Tháng / Năm, Nhân viên và Tổng giờ tháng */}
-        <div className="flex items-center gap-2.5 shrink-0 flex-nowrap">
-          {/* Bộ chọn Tháng / Năm */}
-          <div className="flex items-center gap-1 bg-secondary/80 p-1 rounded-xl border border-border/60 shrink-0">
-            <button
-              onClick={handlePrevMonth}
-              title="Tháng trước"
-              className="p-1.5 rounded-lg hover:bg-card text-muted-foreground hover:text-foreground transition-colors"
-            >
-              <ChevronLeft className="w-4 h-4" />
-            </button>
-
-            <select
-              value={selectedMonth}
-              onChange={(e) => setSelectedMonth(Number(e.target.value))}
-              className="bg-transparent font-bold text-sm text-foreground px-2 py-1 outline-none cursor-pointer"
-            >
-              {Array.from({ length: 12 }, (_, i) => i + 1).map((m) => (
-                <option key={m} value={m} className="bg-card text-foreground">
-                  Tháng {m}
-                </option>
-              ))}
-            </select>
-
-            <select
-              value={selectedYear}
-              onChange={(e) => setSelectedYear(Number(e.target.value))}
-              className="bg-transparent font-bold text-sm text-foreground px-2 py-1 outline-none cursor-pointer border-l border-border/60"
-            >
-              {[2024, 2025, 2026, 2027, 2028, 2029, 2030].map((y) => (
-                <option key={y} value={y} className="bg-card text-foreground">
-                  Năm {y}
-                </option>
-              ))}
-            </select>
-
-            <button
-              onClick={handleNextMonth}
-              title="Tháng sau"
-              className="p-1.5 rounded-lg hover:bg-card text-muted-foreground hover:text-foreground transition-colors"
-            >
-              <ChevronRight className="w-4 h-4" />
-            </button>
-          </div>
-
-          {/* Bộ lọc bộ phận (Admin) */}
-          {isAdmin && (
-            <div className="flex items-center bg-secondary/80 p-0.5 rounded-xl border border-border/60 shrink-0 text-xs font-semibold">
+      {/* THANH CÔNG CỤ ĐIỀU KHIỂN - 2 HÀNG GỌN GÀNG, KHÔNG TRÀN NGANG */}
+      <div className="no-print bg-card border border-border/70 rounded-2xl p-3.5 shadow-sm space-y-3">
+        {/* Hàng 1: Bộ lọc Tháng / Năm, Bộ phận, Nhân viên và Tổng giờ */}
+        <div className="flex flex-wrap items-center justify-between gap-2.5">
+          <div className="flex flex-wrap items-center gap-2.5">
+            {/* Bộ chọn Tháng / Năm */}
+            <div className="flex items-center gap-1 bg-secondary/80 p-1 rounded-xl border border-border/60 shrink-0">
               <button
-                type="button"
-                onClick={() => handleDeptFilterChange('ALL')}
-                className={`px-2 py-1 rounded-lg transition-all ${
-                  deptFilter === 'ALL'
-                    ? 'bg-card text-foreground shadow-sm font-bold'
-                    : 'text-muted-foreground hover:text-foreground'
-                }`}
+                onClick={handlePrevMonth}
+                title="Tháng trước"
+                className="p-1.5 rounded-lg hover:bg-card text-muted-foreground hover:text-foreground transition-colors"
               >
-                Tất cả
+                <ChevronLeft className="w-4 h-4" />
               </button>
-              <button
-                type="button"
-                onClick={() => handleDeptFilterChange('TK')}
-                className={`px-2 py-1 rounded-lg transition-all ${
-                  deptFilter === 'TK'
-                    ? 'bg-blue-600 text-white shadow-sm font-bold'
-                    : 'text-muted-foreground hover:text-foreground'
-                }`}
+
+              <select
+                value={selectedMonth}
+                onChange={(e) => setSelectedMonth(Number(e.target.value))}
+                className="bg-transparent font-bold text-sm text-foreground px-2 py-1 outline-none cursor-pointer"
               >
-                Thiết Kế
-              </button>
-              <button
-                type="button"
-                onClick={() => handleDeptFilterChange('CTP')}
-                className={`px-2 py-1 rounded-lg transition-all ${
-                  deptFilter === 'CTP'
-                    ? 'bg-amber-600 text-white shadow-sm font-bold'
-                    : 'text-muted-foreground hover:text-foreground'
-                }`}
+                {Array.from({ length: 12 }, (_, i) => i + 1).map((m) => (
+                  <option key={m} value={m} className="bg-card text-foreground">
+                    Tháng {m}
+                  </option>
+                ))}
+              </select>
+
+              <select
+                value={selectedYear}
+                onChange={(e) => setSelectedYear(Number(e.target.value))}
+                className="bg-transparent font-bold text-sm text-foreground px-2 py-1 outline-none cursor-pointer border-l border-border/60"
               >
-                CTP
+                {[2024, 2025, 2026, 2027, 2028, 2029, 2030].map((y) => (
+                  <option key={y} value={y} className="bg-card text-foreground">
+                    Năm {y}
+                  </option>
+                ))}
+              </select>
+
+              <button
+                onClick={handleNextMonth}
+                title="Tháng sau"
+                className="p-1.5 rounded-lg hover:bg-card text-muted-foreground hover:text-foreground transition-colors"
+              >
+                <ChevronRight className="w-4 h-4" />
               </button>
             </div>
-          )}
 
-          {/* Chọn Nhân viên (Admin có thể chọn bất kỳ ai, Member hiển thị tên mình) */}
-          <div className="flex items-center gap-2 bg-secondary/80 hover:bg-secondary/95 px-3 py-1.5 rounded-xl border border-border/70 shadow-sm transition-all shrink-0">
-            <div className="w-5 h-5 rounded-lg bg-primary/15 text-primary flex items-center justify-center shrink-0">
-              <Users className="w-3.5 h-3.5" />
-            </div>
-            <span className="text-xs text-muted-foreground font-medium shrink-0">Nhân viên:</span>
-            {isAdmin ? (
-              <div className="relative flex items-center">
-                <select
-                  value={selectedEmpId}
-                  onChange={(e) => setSelectedEmpId(e.target.value)}
-                  className="bg-transparent font-bold text-xs sm:text-sm text-foreground pr-5 outline-none cursor-pointer appearance-none shrink-0"
+            {/* Bộ lọc bộ phận (Admin) */}
+            {isAdmin && (
+              <div className="flex items-center bg-secondary/80 p-0.5 rounded-xl border border-border/60 shrink-0 text-xs font-semibold">
+                <button
+                  type="button"
+                  onClick={() => handleDeptFilterChange('ALL')}
+                  className={`px-2.5 py-1 rounded-lg transition-all ${
+                    deptFilter === 'ALL'
+                      ? 'bg-card text-foreground shadow-sm font-bold'
+                      : 'text-muted-foreground hover:text-foreground'
+                  }`}
                 >
-                  {filteredEmployees.map((emp) => (
-                    <option key={emp.id} value={emp.id} className="bg-card text-foreground font-medium py-1">
-                      [{emp.department === 'CTP' ? 'CTP' : 'TK'}] {emp.employee_code} — {emp.full_name}
-                    </option>
-                  ))}
-                </select>
-                <ChevronDown className="w-3.5 h-3.5 text-muted-foreground pointer-events-none absolute right-0" />
+                  Tất cả
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleDeptFilterChange('TK')}
+                  className={`px-2.5 py-1 rounded-lg transition-all ${
+                    deptFilter === 'TK'
+                      ? 'bg-blue-600 text-white shadow-sm font-bold'
+                      : 'text-muted-foreground hover:text-foreground'
+                  }`}
+                >
+                  Thiết Kế
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleDeptFilterChange('CTP')}
+                  className={`px-2.5 py-1 rounded-lg transition-all ${
+                    deptFilter === 'CTP'
+                      ? 'bg-purple-600 text-white shadow-sm font-bold'
+                      : 'text-muted-foreground hover:text-foreground'
+                  }`}
+                >
+                  CTP
+                </button>
               </div>
-            ) : (
-              <span className="font-bold text-xs sm:text-sm text-foreground shrink-0">
-                {currentEmployee ? `[${currentEmployee.department === 'CTP' ? 'CTP' : 'TK'}] ${currentEmployee.employee_code} — ${currentEmployee.full_name}` : 'Chưa liên kết'}
-              </span>
             )}
-            {currentEmployee && (
-              <span className={`text-[10px] font-extrabold px-1.5 py-0.5 rounded tracking-wide ${
-                currentEmployee.department === 'CTP'
-                  ? 'bg-amber-500/20 text-amber-400 border border-amber-500/40'
-                  : 'bg-blue-500/20 text-blue-400 border border-blue-500/40'
-              }`}>
-                {currentEmployee.department === 'CTP' ? 'CTP' : 'Thiết Kế'}
-              </span>
-            )}
+
+            {/* Chọn Nhân viên */}
+            <div className="flex items-center gap-2 bg-secondary/80 hover:bg-secondary/95 px-3 py-1.5 rounded-xl border border-border/70 transition-all shrink-0">
+              <div className="w-5 h-5 rounded-lg bg-primary/15 text-primary flex items-center justify-center shrink-0">
+                <Users className="w-3.5 h-3.5" />
+              </div>
+              <span className="text-xs text-muted-foreground font-medium shrink-0">Nhân viên:</span>
+              {isAdmin ? (
+                <div className="relative flex items-center">
+                  <select
+                    value={selectedEmpId}
+                    onChange={(e) => setSelectedEmpId(e.target.value)}
+                    className="bg-transparent font-bold text-xs sm:text-sm text-foreground pr-5 outline-none cursor-pointer appearance-none shrink-0"
+                  >
+                    {filteredEmployees.map((emp) => (
+                      <option key={emp.id} value={emp.id} className="bg-card text-foreground font-medium py-1">
+                        [{emp.department === 'CTP' ? 'CTP' : 'TK'}] {emp.employee_code} — {emp.full_name}
+                      </option>
+                    ))}
+                  </select>
+                  <ChevronDown className="w-3.5 h-3.5 text-muted-foreground pointer-events-none absolute right-0" />
+                </div>
+              ) : (
+                <span className="font-bold text-xs sm:text-sm text-foreground shrink-0">
+                  {currentEmployee ? `[${currentEmployee.department === 'CTP' ? 'CTP' : 'TK'}] ${currentEmployee.employee_code} — ${currentEmployee.full_name}` : 'Chưa liên kết'}
+                </span>
+              )}
+              {currentEmployee && (
+                <span className={`text-[11px] font-bold px-1.5 py-0.5 rounded tracking-wide ${
+                  currentEmployee.department === 'CTP'
+                    ? 'bg-purple-500/20 text-purple-400 border border-purple-500/40'
+                    : 'bg-blue-500/20 text-blue-400 border border-blue-500/40'
+                }`}>
+                  {currentEmployee.department === 'CTP' ? 'CTP' : 'Thiết Kế'}
+                </span>
+              )}
+            </div>
           </div>
 
-          {/* Badge tổng số giờ tăng ca của nhân viên - NẰM CÙNG 1 HÀNG VỚI NHÂN VIÊN */}
+          {/* Badge tổng số giờ tăng ca của nhân viên */}
           {entries.length > 0 && (
-            <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-500/10 border border-blue-500/25 text-xs shrink-0 whitespace-nowrap shadow-sm">
+            <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-500/10 border border-blue-500/25 text-xs shrink-0 whitespace-nowrap">
               <Clock className="w-3.5 h-3.5 text-blue-400" />
               <span className="text-muted-foreground font-medium">Tổng giờ:</span>
-              <span className="font-bold text-blue-400 font-mono text-sm">
+              <span className="font-bold text-blue-400 font-mono tabular-nums text-sm">
                 {entries.reduce((sum, e) => sum + Number(e.hours || 0), 0)}h
               </span>
             </div>
           )}
         </div>
 
-        {/* Các nút hành động chính - TẤT CẢ NẰM TRÊN 1 HÀNG */}
-        <div className="flex items-center gap-2 shrink-0 flex-nowrap">
-          {period && currentEmployee && (
-            <>
-              {/* Nút 1 chạm Chấm Xuống Ca Hôm Nay */}
-              <button
-                onClick={handleQuickClockOut}
-                title="Bấm để ghi nhận kết thúc ca làm việc hôm nay, tự động tính giờ tăng ca lùi 30 phút"
-                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white shadow-sm transition-all active:scale-95 shrink-0 whitespace-nowrap"
-              >
-                <Sparkles className="w-4 h-4" />
-                <span>Chấm Xuống Ca Hôm Nay</span>
-              </button>
-
-              {/* Nút Quét Giấy Note Tăng Ca Bằng AI */}
-              {(canEdit || (!isAdmin && profile?.employee_id === selectedEmpId)) && (
-                <button
-                  onClick={() => setIsAiScanOpen(true)}
-                  title="Chụp ảnh giấy note viết tay, AI tự động nhận diện và điền vào biểu"
-                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-purple-500/15 via-pink-500/15 to-amber-500/15 hover:from-purple-500/25 hover:via-pink-500/25 hover:to-amber-500/25 text-amber-600 dark:text-amber-300 border border-amber-500/35 shadow-xs transition-all active:scale-95 shrink-0 whitespace-nowrap"
-                >
-                  <Sparkles className="w-4 h-4 text-amber-500 animate-pulse" />
-                  <span>Quét Giấy Note (AI)</span>
-                </button>
-              )}
-
-              {/* Nút Thêm / Sửa ca tăng ca (Admin hoặc Nhân viên đang mở phiếu của chính mình) */}
+        {/* Hàng 2: Nhóm hành động (1 CTA chính + các thao tác phụ & in ấn tách rõ) */}
+        {period && currentEmployee && (
+          <div className="flex flex-wrap items-center justify-between gap-2 pt-2.5 border-t border-border/50">
+            {/* Nhóm nhập liệu tăng ca */}
+            <div className="flex flex-wrap items-center gap-2">
               {(canEdit || (!isAdmin && profile?.employee_id === selectedEmpId)) && (
                 <button
                   onClick={() => {
                     setEditingEntry(null)
                     setIsModalOpen(true)
                   }}
-                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-primary hover:bg-primary/90 text-primary-foreground shadow-sm transition-all shrink-0 whitespace-nowrap"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-primary hover:bg-primary/90 text-primary-foreground shadow-sm transition-all shrink-0 whitespace-nowrap"
                 >
                   <PlusCircle className="w-4 h-4" />
                   <span>Thêm Ca Tăng Ca</span>
                 </button>
               )}
 
-              {/* Nút In Biểu Này (A4 Dọc) */}
+              <button
+                onClick={handleQuickClockOut}
+                title="Bấm để ghi nhận kết thúc ca làm việc hôm nay, tự động tính giờ tăng ca lùi 30 phút"
+                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-amber-500/15 hover:bg-amber-500/25 text-amber-400 border border-amber-500/35 transition-all active:scale-95 shrink-0 whitespace-nowrap"
+              >
+                <Clock className="w-4 h-4" />
+                <span>Chấm Xuống Ca Hôm Nay</span>
+              </button>
+
+              {(canEdit || (!isAdmin && profile?.employee_id === selectedEmpId)) && (
+                <button
+                  onClick={() => setIsAiScanOpen(true)}
+                  title="Chụp ảnh giấy note viết tay, AI tự động nhận diện và điền vào biểu"
+                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-secondary/80 hover:bg-secondary text-foreground border border-border/70 transition-all active:scale-95 shrink-0 whitespace-nowrap"
+                >
+                  <Sparkles className="w-4 h-4 text-amber-400" />
+                  <span>Quét Giấy Note (AI)</span>
+                </button>
+              )}
+            </div>
+
+            {/* Nhóm In & Xuất file */}
+            <div className="flex flex-wrap items-center gap-2">
               <button
                 onClick={handlePrintSingle}
                 title="In Giấy đề nghị tăng ca của nhân viên đang chọn khổ A4 dọc"
-                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-secondary/80 hover:bg-secondary text-foreground border border-border/60 transition-all shadow-sm shrink-0 whitespace-nowrap"
+                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-secondary/80 hover:bg-secondary text-foreground border border-border/60 transition-all shrink-0 whitespace-nowrap"
               >
                 <Printer className="w-4 h-4 text-blue-400" />
                 <span>In Biểu Này (A4)</span>
               </button>
 
-              {/* Nút In Hàng Loạt Toàn Phòng (Chỉ Admin) */}
-              {isAdmin && employees.length > 1 && (
+              {isAdmin && filteredEmployees.length > 1 && (
                 <button
                   onClick={handlePrintBulk}
-                  title="In hàng loạt phiếu tăng ca của tất cả nhân viên trong phòng, tự động ngắt trang A4"
-                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-blue-500/15 hover:bg-blue-500/25 text-blue-300 border border-blue-500/30 transition-all shadow-sm shrink-0 whitespace-nowrap"
+                  title="In hàng loạt phiếu tăng ca của các nhân viên đang lọc, tự động ngắt trang A4"
+                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-secondary/80 hover:bg-secondary text-foreground border border-border/60 transition-all shrink-0 whitespace-nowrap"
                 >
-                  <Printer className="w-4 h-4 text-blue-400" />
-                  <span>In Hàng Loạt ({employees.length} NV)</span>
+                  <Printer className="w-4 h-4 text-primary" />
+                  <span>In Hàng Loạt ({filteredEmployees.length} NV)</span>
                 </button>
               )}
 
-              {/* Nút Xuất Excel */}
               <button
                 onClick={handleExportExcel}
                 title="Xuất phiếu tăng ca ra file Excel (.xlsx) chuẩn A4 Dọc"
-                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/30 transition-all shadow-sm shrink-0 whitespace-nowrap"
+                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white transition-all shrink-0 whitespace-nowrap"
               >
-                <FileSpreadsheet className="w-4 h-4 text-emerald-400" />
+                <FileSpreadsheet className="w-4 h-4" />
                 <span>Xuất Excel (.xlsx)</span>
               </button>
-            </>
-          )}
-        </div>
+            </div>
+          </div>
+        )}
       </div>
 
       {/* VÙNG NỘI DUNG CHÍNH: HIỂN THỊ BIỂU MẪU */}

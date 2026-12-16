@@ -49,7 +49,7 @@ export default function Layout({ children }) {
   const canEdit = isAdmin || profile?.can_edit
   const canDelete = isAdmin || profile?.can_delete
 
-  const navItems = [
+  const primaryNavItems = [
     {
       name: 'Trang Chủ',
       path: '/',
@@ -70,19 +70,24 @@ export default function Layout({ children }) {
       path: '/meal-report',
       icon: UtensilsCrossed,
     },
-    ...(isAdmin ? [
-      {
-        name: 'Quản Lý Nhân Viên',
-        path: '/employees',
-        icon: Users,
-      },
-      {
-        name: 'Tài Khoản & Phân Quyền',
-        path: '/admin',
-        icon: ShieldCheck,
-      }
-    ] : []),
   ]
+
+  const adminNavItems = isAdmin
+    ? [
+        {
+          name: 'Quản Lý Nhân Viên',
+          path: '/employees',
+          icon: Users,
+        },
+        {
+          name: 'Tài Khoản & Phân Quyền',
+          path: '/admin',
+          icon: ShieldCheck,
+        },
+      ]
+    : []
+
+  const navItems = [...primaryNavItems, ...adminNavItems]
 
   // Xác định tiêu đề trang hiện tại
   const currentPage = navItems.find((item) => item.path === location.pathname) || {
@@ -135,33 +140,66 @@ export default function Layout({ children }) {
         </div>
 
         {/* Menu Điều Hướng */}
-        <div className="flex-1 py-4 px-3 space-y-1.5 overflow-y-auto">
-          {!collapsed && (
-            <div className="px-3 mb-2 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground/70">
-              Menu Quản Lý
+        <div className="flex-1 py-4 px-3 space-y-4 overflow-y-auto">
+          <div className="space-y-1">
+            {!collapsed && (
+              <div className="px-3 mb-1.5 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground/70">
+                Vận Hành
+              </div>
+            )}
+
+            {primaryNavItems.map((item) => {
+              const Icon = item.icon
+              const isActive = location.pathname === item.path
+              return (
+                <Link
+                  key={item.path}
+                  to={item.path}
+                  onClick={() => setMobileOpen(false)}
+                  title={collapsed ? item.name : undefined}
+                  className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all ${
+                    isActive
+                      ? 'bg-primary text-primary-foreground shadow-sm font-semibold'
+                      : 'text-muted-foreground hover:text-foreground hover:bg-secondary/70'
+                  } ${collapsed ? 'justify-center px-0' : ''}`}
+                >
+                  <Icon className="w-4 h-4 shrink-0" />
+                  {!collapsed && <span className="truncate">{item.name}</span>}
+                </Link>
+              )
+            })}
+          </div>
+
+          {adminNavItems.length > 0 && (
+            <div className="space-y-1 pt-2 border-t border-border/50">
+              {!collapsed && (
+                <div className="px-3 mb-1.5 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground/70">
+                  Quản Trị
+                </div>
+              )}
+
+              {adminNavItems.map((item) => {
+                const Icon = item.icon
+                const isActive = location.pathname === item.path
+                return (
+                  <Link
+                    key={item.path}
+                    to={item.path}
+                    onClick={() => setMobileOpen(false)}
+                    title={collapsed ? item.name : undefined}
+                    className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all ${
+                      isActive
+                        ? 'bg-primary text-primary-foreground shadow-sm font-semibold'
+                        : 'text-muted-foreground hover:text-foreground hover:bg-secondary/70'
+                    } ${collapsed ? 'justify-center px-0' : ''}`}
+                  >
+                    <Icon className="w-4 h-4 shrink-0" />
+                    {!collapsed && <span className="truncate">{item.name}</span>}
+                  </Link>
+                )
+              })}
             </div>
           )}
-
-          {navItems.map((item) => {
-            const Icon = item.icon
-            const isActive = location.pathname === item.path
-            return (
-              <Link
-                key={item.path}
-                to={item.path}
-                onClick={() => setMobileOpen(false)}
-                title={collapsed ? item.name : undefined}
-                className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all ${
-                  isActive
-                    ? 'bg-primary text-primary-foreground shadow-md shadow-primary/25 font-semibold'
-                    : 'text-muted-foreground hover:text-foreground hover:bg-secondary/70'
-                } ${collapsed ? 'justify-center px-0' : ''}`}
-              >
-                <Icon className="w-5 h-5 shrink-0" />
-                {!collapsed && <span className="truncate">{item.name}</span>}
-              </Link>
-            )
-          })}
         </div>
 
         {/* Chỉ số dung lượng Supabase đã dùng */}
@@ -244,48 +282,38 @@ export default function Layout({ children }) {
 
       {/* VÙNG NỘI DUNG CHÍNH (BÊN PHẢI) */}
       <div className="flex-1 flex flex-col min-w-0 h-screen overflow-hidden">
-        {/* Topbar mỏng */}
-        <header className="h-16 border-b border-border/70 bg-background/80 backdrop-blur-md px-4 sm:px-6 flex items-center justify-between shrink-0">
-          <div className="flex items-center gap-3">
+        {/* Topbar gọn gàng */}
+        <header className="h-14 border-b border-border/70 bg-background/90 backdrop-blur-md px-4 sm:px-6 flex items-center justify-between shrink-0">
+          <div className="flex items-center gap-3 min-w-0">
             {/* Nút mở menu trên mobile */}
             <button
               onClick={() => setMobileOpen(true)}
+              aria-label="Mở menu điều hướng"
               className="lg:hidden p-2 rounded-lg text-muted-foreground hover:text-foreground hover:bg-secondary"
             >
               <Menu className="w-5 h-5" />
             </button>
 
-            <div>
-              <h2 className="text-base sm:text-lg font-bold text-foreground">
+            <div className="flex items-baseline gap-2.5 min-w-0">
+              <h2 className="text-base font-bold text-foreground truncate">
                 {currentPage.name}
               </h2>
-              <p className="text-xs text-muted-foreground hidden sm:block">
-                Hệ thống Quản lý Bộ phận Thiết kế • Công ty TNHH Bao Bì Lập Thịnh
-              </p>
+              <span className="text-xs text-muted-foreground hidden md:inline truncate">
+                • Công ty TNHH Bao Bì Lập Thịnh
+              </span>
             </div>
           </div>
 
-          {/* Thông báo và Thao tác góc phải */}
-          <div className="flex items-center gap-2.5 text-xs text-muted-foreground">
-            {/* Nút Đổi mật khẩu nhanh trên Header */}
-            <button
-              onClick={() => setChangePasswordOpen(true)}
-              title="Đổi mật khẩu tài khoản của bạn"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-secondary/80 hover:bg-secondary text-xs font-semibold text-foreground border border-border/60 hover:border-amber-500/40 transition-all hover:shadow-sm cursor-pointer"
-            >
-              <KeyRound className="w-3.5 h-3.5 text-amber-400 shrink-0" />
-              <span className="hidden sm:inline">Đổi mật khẩu</span>
-            </button>
-
-            <span className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-secondary/70 border border-border/50">
-              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-              <span>Hệ thống trực tuyến</span>
+          {/* Khu vực thông tin ngắn góc phải */}
+          <div className="flex items-center gap-2 text-xs text-muted-foreground shrink-0">
+            <span className="hidden sm:inline font-medium text-foreground/80">
+              {profile?.full_name || user?.user_metadata?.username || ''}
             </span>
           </div>
         </header>
 
         {/* Nội dung Page (Cuộn độc lập) */}
-        <main className="flex-1 overflow-y-auto p-4 sm:p-6 bg-background">
+        <main className="flex-1 overflow-y-auto p-4 sm:p-5 bg-background">
           <div className="max-w-[1750px] mx-auto w-full">
             {children}
           </div>
