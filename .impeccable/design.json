@@ -1,0 +1,179 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-16T10:55:00.000Z",
+  "title": "Design System: Hệ thống Quản lý Bộ phận Thiết Kế — Lập Thịnh",
+  "extensions": {
+    "colorMeta": {
+      "canvas-obsidian": {
+        "role": "neutral",
+        "displayName": "Canvas Obsidian",
+        "canonical": "hsl(224, 71%, 4%)",
+        "tonalRamp": ["#030712", "#090f1f", "#111b30", "#1d293f", "#334155", "#64748b", "#cbd5e1", "#f8fafc"]
+      },
+      "surface-navy": {
+        "role": "neutral",
+        "displayName": "Surface Navy",
+        "canonical": "hsl(224, 71%, 6%)",
+        "tonalRamp": ["#050b1a", "#0c1426", "#16223a", "#233250", "#475569", "#94a3b8", "#e2e8f0", "#ffffff"]
+      },
+      "surface-slate": {
+        "role": "neutral",
+        "displayName": "Surface Slate",
+        "canonical": "hsl(222, 47%, 11%)",
+        "tonalRamp": ["#0b1120", "#0f172a", "#1e293b", "#334155", "#475569", "#64748b", "#cbd5e1", "#f1f5f9"]
+      },
+      "border-steel": {
+        "role": "neutral",
+        "displayName": "Border Steel",
+        "canonical": "hsl(216, 34%, 17%)",
+        "tonalRamp": ["#111827", "#1c273a", "#2c3b54", "#415472", "#64748b", "#94a3b8", "#cbd5e1", "#e2e8f0"]
+      },
+      "ink-ice": {
+        "role": "neutral",
+        "displayName": "Ink Ice",
+        "canonical": "hsl(213, 31%, 91%)",
+        "tonalRamp": ["#0f172a", "#1e293b", "#334155", "#475569", "#64748b", "#94a3b8", "#cbd5e1", "#e1e7ef"]
+      },
+      "ink-muted": {
+        "role": "neutral",
+        "displayName": "Ink Muted",
+        "canonical": "hsl(215, 20%, 65%)",
+        "tonalRamp": ["#1e293b", "#334155", "#475569", "#64748b", "#94a3b8", "#b0becf", "#d5dfe9", "#f1f5f9"]
+      },
+      "brand-azure": {
+        "role": "primary",
+        "displayName": "Brand Azure",
+        "canonical": "hsl(210, 100%, 52%)",
+        "tonalRamp": ["#002b5c", "#004799", "#0066db", "#0a84ff", "#389bff", "#6db6ff", "#a8d4ff", "#e6f2ff"]
+      },
+      "sunday-cerulean": {
+        "role": "semantic",
+        "displayName": "Sunday Cerulean",
+        "canonical": "#0070c0",
+        "tonalRamp": ["#00243d", "#003d69", "#005796", "#0070c0", "#268bd2", "#62afe3", "#a6d3f2", "#e6f3fc"]
+      },
+      "summary-rose": {
+        "role": "semantic",
+        "displayName": "Summary Rose",
+        "canonical": "#f43f5e",
+        "tonalRamp": ["#4c0519", "#881337", "#be123c", "#f43f5e", "#fb7185", "#fda4af", "#fecdd3", "#fff1f2"]
+      },
+      "summary-sky": {
+        "role": "semantic",
+        "displayName": "Summary Sky",
+        "canonical": "#0284c7",
+        "tonalRamp": ["#082f49", "#0c4a6e", "#0369a1", "#0284c7", "#38bdf8", "#7dd3fc", "#bae6fd", "#f0f9ff"]
+      },
+      "leave-crimson": {
+        "role": "semantic",
+        "displayName": "Leave Crimson (PN)",
+        "canonical": "#ef4444",
+        "tonalRamp": ["#450a0a", "#7f1d1d", "#b91c1c", "#ef4444", "#f87171", "#fca5a5", "#fecaca", "#fef2f2"]
+      },
+      "leave-amber": {
+        "role": "semantic",
+        "displayName": "Leave Amber (PT)",
+        "canonical": "#eab308",
+        "tonalRamp": ["#422006", "#713f12", "#a16207", "#eab308", "#facc15", "#fde047", "#fef08a", "#fefce8"]
+      },
+      "leave-pewter": {
+        "role": "semantic",
+        "displayName": "Leave Pewter (KP)",
+        "canonical": "#94a3b8",
+        "tonalRamp": ["#0f172a", "#1e293b", "#334155", "#475569", "#64748b", "#94a3b8", "#cbd5e1", "#f1f5f9"]
+      },
+      "danger-maroon": {
+        "role": "semantic",
+        "displayName": "Danger Maroon",
+        "canonical": "hsl(0, 63%, 31%)",
+        "tonalRamp": ["#3b0a0a", "#5f1212", "#811d1d", "#a62929", "#c94646", "#e07676", "#f2b3b3", "#fce8e8"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Tiêu đề màn hình đăng nhập hoặc tiêu đề nổi bật đầu trang." },
+      "headline": { "displayName": "Headline", "purpose": "Tiêu đề chính của từng module quản lý." },
+      "title": { "displayName": "Title", "purpose": "Tiêu đề thẻ thống kê, hộp thoại và nhóm nội dung." },
+      "body": { "displayName": "Body", "purpose": "Nội dung mặc định trong form, bảng và mô tả." },
+      "label": { "displayName": "Label", "purpose": "Nhãn trường nhập liệu, nút bấm, badge và tiêu đề cột." }
+    },
+    "shadows": [
+      { "name": "card-subtle", "value": "0 1px 2px rgba(0, 0, 0, 0.25)", "purpose": "Tạo tách bạch nhẹ cho thẻ nội dung và thanh công cụ." },
+      { "name": "modal-lifted", "value": "0 20px 25px -5px rgba(0, 0, 0, 0.45)", "purpose": "Dành cho hộp thoại nổi và khung xem trước tờ giấy A4." }
+    ],
+    "motion": [
+      { "name": "popup-smooth", "value": "0.22s cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Hiệu ứng mở popup chấm công ô ngày." },
+      { "name": "sidebar-collapse", "value": "0.3s ease-in-out", "purpose": "Chuyển đổi thu gọn/mở rộng thanh điều hướng trái." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Nút hành động chính trên thanh công cụ và form.",
+      "html": "<button class=\"ds-btn-primary\">Lưu thay đổi</button>",
+      "css": ".ds-btn-primary { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 12px; font-weight: 600; background: hsl(210, 100%, 52%); color: #ffffff; border: none; border-radius: 12px; padding: 8px 14px; cursor: pointer; transition: opacity 0.15s; } .ds-btn-primary:hover { opacity: 0.9; } .ds-btn-primary:focus-visible { outline: 2px solid hsl(210, 100%, 52%); outline-offset: 2px; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Nút hành động phụ như In Biểu A4 hoặc Hủy.",
+      "html": "<button class=\"ds-btn-secondary\">In Biểu A4</button>",
+      "css": ".ds-btn-secondary { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 12px; font-weight: 600; background: hsl(222, 47%, 11%); color: hsl(213, 31%, 91%); border: 1px solid hsl(216, 34%, 17%); border-radius: 12px; padding: 8px 14px; cursor: pointer; transition: background 0.15s; } .ds-btn-secondary:hover { background: hsl(216, 34%, 17%); } .ds-btn-secondary:focus-visible { outline: 2px solid hsl(210, 100%, 52%); outline-offset: 2px; }"
+    },
+    {
+      "name": "Input Field",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "Ô nhập liệu tìm kiếm và thông tin nhân sự.",
+      "html": "<input class=\"ds-input\" placeholder=\"Tìm mã số hoặc họ tên...\" />",
+      "css": ".ds-input { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14px; background: hsl(222, 47%, 11%); color: hsl(213, 31%, 91%); border: 1px solid hsl(216, 34%, 17%); border-radius: 12px; padding: 10px 16px; width: 100%; box-sizing: border-box; } .ds-input:focus-visible { outline: 2px solid hsl(210, 100%, 52%); border-color: hsl(210, 100%, 52%); }"
+    },
+    {
+      "name": "Leave Status Chip",
+      "kind": "chip",
+      "description": "Nhãn mã nghỉ phép trong Bảng Chấm Công.",
+      "html": "<span class=\"ds-chip-pn\">PN</span>",
+      "css": ".ds-chip-pn { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 11px; font-weight: 700; background: #ef4444; color: #ffffff; border-radius: 6px; padding: 2px 6px; display: inline-block; }"
+    },
+    {
+      "name": "Toolbar Panel Card",
+      "kind": "card",
+      "refersTo": "card-panel",
+      "description": "Khung thẻ chứa bộ lọc kỳ tháng/năm hoặc số liệu tổng quan.",
+      "html": "<div class=\"ds-card\"><div class=\"ds-card-label\">Kỳ hiện tại</div><div class=\"ds-card-value\">Tháng 12/2026</div></div>",
+      "css": ".ds-card { font-family: 'Plus Jakarta Sans', sans-serif; background: hsl(224, 71%, 6%); color: hsl(213, 31%, 91%); border: 1px solid hsl(216, 34%, 17%); border-radius: 16px; padding: 16px; } .ds-card-label { font-size: 12px; color: hsl(215, 20%, 65%); } .ds-card-value { font-size: 18px; font-weight: 700; margin-top: 4px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Bàn Điều Hành Xưởng In Sắc Nét",
+    "overview": "Giao diện hiện tại được xây dựng theo hướng dashboard nền tối (Dark Mode) đậm đặc thông tin trên nền xanh đen sâu (canvas-obsidian), nổi bật các khu vực thao tác bằng thẻ viền mảnh (border-steel) và điểm nhấn xanh dương sáng (brand-azure). Khi chuyển sang bản in A4, toàn bộ hệ thống tự động tách biệt hoàn toàn sang nền trắng tuyệt đối, chữ đen sắc nét và kẻ ô lưới chuẩn mực theo biểu mẫu song ngữ Việt–Trung của Công ty TNHH Bao Bì Lập Thịnh.",
+    "keyCharacteristics": [
+      "Bố cục điều hướng trái thu gọn được (64px / 256px) nhằm nhường tối đa chiều ngang cho Bảng Chấm Công 31 ngày.",
+      "Hệ màu nghiệp vụ tách biệt rõ ràng giữa giao diện màn hình (tối sâu) và biểu mẫu in A4 (giấy trắng mực đen).",
+      "Mã màu trạng thái chấm công bám sát quy ước Excel gốc (Chủ Nhật xanh dương, Phép năm đỏ, Phép thường vàng, Không phép xám).",
+      "Hỗ trợ chuyển đổi qua lại giữa Dark Mode và Light Mode (đang là yêu cầu nâng cấp ở đợt làm mới giao diện này)."
+    ],
+    "rules": [
+      { "name": "The Print-Ink Separation Rule", "body": "Giao diện màn hình có thể linh hoạt giữa Dark Mode và Light Mode, nhưng mọi biểu mẫu trong @media print bắt buộc giữ nền #ffffff, chữ #000000 và viền 0.5pt solid #000000.", "section": "colors" },
+      { "name": "The Excel-Anchor Color Rule", "body": "Không thay đổi ý nghĩa màu của 3 mã nghỉ cơ bản (PN đỏ, PT vàng, KP xám) và cột Chủ Nhật (xanh dương) vì nhân sự trong phòng đã quen mắt nhận diện tức thì.", "section": "colors" }
+    ],
+    "dos": [
+      "Do giữ nguyên cấu trúc cột sticky, 2 dòng Công/Tăng ca và quy ước màu PN / PT / KP / Chủ Nhật của Bảng Chấm Công.",
+      "Do sử dụng biến CSS semantic thay vì mã màu cứng như text-white hay bg-slate-900 để đảm bảo chuyển đổi mượt giữa Dark Mode và Light Mode.",
+      "Do dùng chữ số đơn cách (font-mono / tabular-nums) cho mọi cột giờ công, số lượng cơm và mã nhân viên để dễ quét mắt theo chiều dọc.",
+      "Do giữ nguyên toàn bộ quy tắc @media print đã căn chỉnh chuẩn 1 trang A4."
+    ],
+    "donts": [
+      "Don't dùng hiệu ứng ánh sáng nhòe (blur-3xl), đổ bóng phát sáng quá tay hoặc gradient sặc sỡ trên nhiều nút cùng lúc gây rối mắt trên giao diện quản lý nội bộ.",
+      "Don't dùng icon đứng một mình không có nhãn chữ (hoặc tooltip rõ ràng) ở các thao tác quan trọng.",
+      "Don't thay đổi logic tính toán, cấu trúc dữ liệu Supabase, hoặc quy tắc in A4 khi chỉnh sửa giao diện."
+    ]
+  }
+}
