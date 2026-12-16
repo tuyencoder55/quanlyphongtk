@@ -186,7 +186,7 @@ function getContrastTextColor(hexColor) {
       if (valueHours > 0) {
         const isDefaultWeekday8 = !isSunday && valueHours === 8
         const valueColorClass = isDefaultWeekday8
-          ? 'font-normal text-muted-foreground/55 dark:text-muted-foreground/40'
+          ? 'font-normal text-[#64748B] dark:text-[#6B7A90]'
           : isSunday
             ? 'font-bold text-sky-700 dark:text-sky-300'
             : 'font-bold text-amber-700 dark:text-amber-300'
