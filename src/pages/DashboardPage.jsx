@@ -5,11 +5,11 @@ import { supabase } from '@/lib/supabase'
 import { getDaysForMonth } from '@/lib/dateUtils'
 import { getTimesheetPeriod } from '@/features/timesheet/timesheetService'
 import { quickClockOutToday } from '@/features/overtime/overtimeService'
-import { 
-  Users, 
-  CalendarDays, 
-  Clock, 
-  ShieldCheck, 
+import {
+  Users,
+  CalendarDays,
+  Clock,
+  ShieldCheck,
   ArrowUpRight,
   UserPlus,
   FileSpreadsheet,
@@ -144,81 +144,81 @@ export default function DashboardPage() {
   // Cấu hình các thẻ thống kê theo Vai Trò
   const stats = isAdmin
     ? [
-        {
-          title: 'Nhân Sự Hoạt Động',
-          value: loading ? '...' : `${employeeCount} người`,
-          desc: 'Phòng Thiết Kế',
-          icon: Users,
-          color: 'text-blue-400',
-          bg: 'bg-blue-500/10',
-          border: 'border-blue-500/20',
-        },
-        {
-          title: 'Kỳ Hiện Tại',
-          value: `Tháng ${String(currentMonth).padStart(2, '0')}/${currentYear}`,
-          desc: `${monthDays.length} ngày trong tháng`,
-          icon: CalendarDays,
-          color: 'text-indigo-400',
-          bg: 'bg-indigo-500/10',
-          border: 'border-indigo-500/20',
-        },
-        {
-          title: 'Ngày Công Chuẩn',
-          value: `${standardWorkDays} ngày`,
-          desc: 'Không tính Chủ Nhật',
-          icon: Clock,
-          color: 'text-emerald-400',
-          bg: 'bg-emerald-500/10',
-          border: 'border-emerald-500/20',
-        },
-        {
-          title: 'Trạng Thái Kỳ Công',
-          value: loading ? '...' : period ? 'Đã mở kỳ' : 'Chưa tạo kỳ',
-          desc: period ? 'Sẵn sàng chấm công & tăng ca' : 'Vào Bảng Chấm Công để tạo kỳ',
-          icon: CheckCircle2,
-          color: period ? 'text-emerald-400' : 'text-amber-400',
-          bg: period ? 'bg-emerald-500/10' : 'bg-amber-500/10',
-          border: period ? 'border-emerald-500/20' : 'border-amber-500/20',
-        },
-      ]
+      {
+        title: 'Nhân Sự Hoạt Động',
+        value: loading ? '...' : `${employeeCount} người`,
+        desc: 'Phòng Thiết Kế',
+        icon: Users,
+        color: 'text-blue-400',
+        bg: 'bg-blue-500/10',
+        border: 'border-blue-500/20',
+      },
+      {
+        title: 'Kỳ Hiện Tại',
+        value: `Tháng ${String(currentMonth).padStart(2, '0')}/${currentYear}`,
+        desc: `${monthDays.length} ngày trong tháng`,
+        icon: CalendarDays,
+        color: 'text-indigo-400',
+        bg: 'bg-indigo-500/10',
+        border: 'border-indigo-500/20',
+      },
+      {
+        title: 'Ngày Công Chuẩn',
+        value: `${standardWorkDays} ngày`,
+        desc: 'Không tính Chủ Nhật',
+        icon: Clock,
+        color: 'text-emerald-400',
+        bg: 'bg-emerald-500/10',
+        border: 'border-emerald-500/20',
+      },
+      {
+        title: 'Trạng Thái Kỳ Công',
+        value: loading ? '...' : period ? 'Đã mở kỳ' : 'Chưa tạo kỳ',
+        desc: period ? 'Sẵn sàng chấm công & tăng ca' : 'Vào Bảng Chấm Công để tạo kỳ',
+        icon: CheckCircle2,
+        color: period ? 'text-emerald-400' : 'text-amber-400',
+        bg: period ? 'bg-emerald-500/10' : 'bg-amber-500/10',
+        border: period ? 'border-emerald-500/20' : 'border-amber-500/20',
+      },
+    ]
     : [
-        {
-          title: 'Hồ Sơ Nhân Sự',
-          value: memberEmployee ? memberEmployee.employee_code : 'Chưa liên kết',
-          desc: memberEmployee?.full_name || profile?.full_name || 'Thành viên',
-          icon: User,
-          color: 'text-blue-400',
-          bg: 'bg-blue-500/10',
-          border: 'border-blue-500/20',
-        },
-        {
-          title: 'Ngày Công Tháng Này',
-          value: loading ? '...' : `${memberWorkDays} ngày`,
-          desc: `Chuẩn: ${standardWorkDays} ngày công`,
-          icon: Calendar,
-          color: 'text-emerald-400',
-          bg: 'bg-emerald-500/10',
-          border: 'border-emerald-500/20',
-        },
-        {
-          title: 'Tổng Giờ Tăng Ca',
-          value: loading ? '...' : `${memberOvertimeHours} giờ`,
-          desc: `Tháng ${String(currentMonth).padStart(2, '0')}/${currentYear}`,
-          icon: Clock,
-          color: 'text-amber-400',
-          bg: 'bg-amber-500/10',
-          border: 'border-amber-500/20',
-        },
-        {
-          title: 'Vai Trò Hệ Thống',
-          value: 'Thành Viên',
-          desc: canEdit ? 'Được phép sửa dữ liệu' : 'Chế độ xem & đề nghị tăng ca',
-          icon: Shield,
-          color: 'text-indigo-400',
-          bg: 'bg-indigo-500/10',
-          border: 'border-indigo-500/20',
-        },
-      ]
+      {
+        title: 'Hồ Sơ Nhân Sự',
+        value: memberEmployee ? memberEmployee.employee_code : 'Chưa liên kết',
+        desc: memberEmployee?.full_name || profile?.full_name || 'Thành viên',
+        icon: User,
+        color: 'text-blue-400',
+        bg: 'bg-blue-500/10',
+        border: 'border-blue-500/20',
+      },
+      {
+        title: 'Ngày Công Tháng Này',
+        value: loading ? '...' : `${memberWorkDays} ngày`,
+        desc: `Chuẩn: ${standardWorkDays} ngày công`,
+        icon: Calendar,
+        color: 'text-emerald-400',
+        bg: 'bg-emerald-500/10',
+        border: 'border-emerald-500/20',
+      },
+      {
+        title: 'Tổng Giờ Tăng Ca',
+        value: loading ? '...' : `${memberOvertimeHours} giờ`,
+        desc: `Tháng ${String(currentMonth).padStart(2, '0')}/${currentYear}`,
+        icon: Clock,
+        color: 'text-amber-400',
+        bg: 'bg-amber-500/10',
+        border: 'border-amber-500/20',
+      },
+      {
+        title: 'Vai Trò Hệ Thống',
+        value: 'Thành Viên',
+        desc: canEdit ? 'Được phép sửa dữ liệu' : 'Chế độ xem & đề nghị tăng ca',
+        icon: Shield,
+        color: 'text-indigo-400',
+        bg: 'bg-indigo-500/10',
+        border: 'border-indigo-500/20',
+      },
+    ]
 
   return (
     <div className="space-y-6">
@@ -233,10 +233,10 @@ export default function DashboardPage() {
             >
               <div>
                 <p className="text-xs font-medium text-muted-foreground">{item.title}</p>
-                <h3 className="text-xl font-bold text-foreground mt-1 tracking-tight">
+                <h3 className="text-xl font-bold text-foreground mt-1 tracking-tight tabular-nums">
                   {item.value}
                 </h3>
-                <p className="text-[11px] text-muted-foreground/80 mt-0.5">{item.desc}</p>
+                <p className="text-xs text-muted-foreground/80 mt-0.5">{item.desc}</p>
               </div>
               <div className={`w-10 h-10 rounded-xl ${item.bg} ${item.border} border flex items-center justify-center ${item.color}`}>
                 <Icon className="w-5 h-5" />
@@ -293,7 +293,7 @@ export default function DashboardPage() {
                   Bảng Chấm Công
                 </h4>
                 <p className="text-xs text-muted-foreground truncate">
-                  {isAdmin 
+                  {isAdmin
                     ? `Theo dõi & duyệt giờ công tháng ${currentMonth}/${currentYear}`
                     : `Đối chiếu ngày công và mã phép tháng ${currentMonth}/${currentYear}`}
                 </p>

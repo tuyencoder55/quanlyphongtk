@@ -177,7 +177,7 @@ function getContrastTextColor(hexColor) {
       // Giờ làm bình thường
       if (valueHours > 0) {
         return (
-          <span className="font-semibold text-foreground text-xs print-cell-value">
+          <span className="font-semibold tabular-nums text-foreground text-xs print-cell-value">
             {valueHours}
           </span>
         )
@@ -190,7 +190,7 @@ function getContrastTextColor(hexColor) {
     if (rowType === 'overtime') {
       if (valueHours > 0) {
         return (
-          <span className="font-semibold text-sky-400 text-xs print-cell-value">
+          <span className="font-semibold tabular-nums text-sky-400 text-xs print-cell-value">
             {valueHours}
           </span>
         )
@@ -442,7 +442,7 @@ function getContrastTextColor(hexColor) {
                     8h Đi Làm Cả Ngày
                   </span>
                 </div>
-                <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                <span className="text-[11px] font-bold px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 tabular-nums">
                   8h công
                 </span>
               </button>

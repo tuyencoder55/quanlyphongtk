@@ -118,12 +118,12 @@ export default function TimesheetGrid({
           {leaveTypes.map((lt) => (
             <div key={lt.code} className="flex items-center gap-1.5">
               <span 
-                className="w-auto min-w-[22px] px-1 h-4 rounded text-white flex items-center justify-center text-[9px] font-bold shadow-sm"
+                className="w-auto min-w-[24px] px-1.5 h-5 rounded text-white flex items-center justify-center text-[11px] font-bold shadow-sm"
                 style={{ backgroundColor: lt.color || '#e11d48' }}
               >
                 {lt.code}
               </span>
-              <span className="text-muted-foreground text-[11px]">
+              <span className="text-muted-foreground text-xs">
                 {lt.name} {lt.is_paid ? '(tính 8h công)' : '(không công)'}
               </span>
             </div>
@@ -164,7 +164,7 @@ export default function TimesheetGrid({
               {days.map((d) => (
                 <th
                   key={d.day}
-                  className={`col-day border-r border-border/60 px-0.5 py-1 text-center min-w-[34px] font-bold ${
+                  className={`col-day border-r border-border/60 px-0.5 py-1 text-center min-w-[34px] font-bold tabular-nums ${
                     d.isSunday 
                       ? 'bg-sky-600 text-white font-extrabold print-sunday-hdr' 
                       : 'text-foreground'
@@ -319,10 +319,10 @@ export default function TimesheetGrid({
                       })}
 
                       {/* Tổng Hàng 1: Ngày thường & Ngày CN */}
-                      <td className="col-total-w border-r border-border/80 px-1 text-center font-bold text-rose-300 bg-rose-500/10 print-total-weekday-cell text-xs print:text-[6.5pt]">
+                      <td className="col-total-w border-r border-border/80 px-1 text-center font-bold tabular-nums text-rose-300 bg-rose-500/10 print-total-weekday-cell text-xs print:text-[6.5pt]">
                         {totals.workWeekday > 0 ? totals.workWeekday : 0}
                       </td>
-                      <td className="col-total-s px-1 text-center font-bold text-sky-300 bg-sky-500/10 print-total-sunday-cell text-xs print:text-[6.5pt]">
+                      <td className="col-total-s px-1 text-center font-bold tabular-nums text-sky-300 bg-sky-500/10 print-total-sunday-cell text-xs print:text-[6.5pt]">
                         {totals.workSunday > 0 ? totals.workSunday : 0}
                       </td>
                     </tr>
@@ -363,10 +363,10 @@ export default function TimesheetGrid({
                       })}
 
                       {/* Tổng Hàng 2: Tăng ca thường & Tăng ca CN */}
-                      <td className="col-total-w border-r border-border/80 px-1 text-center font-bold text-rose-300 bg-rose-500/10 print-total-weekday-cell text-xs print:text-[6.5pt]">
+                      <td className="col-total-w border-r border-border/80 px-1 text-center font-bold tabular-nums text-rose-300 bg-rose-500/10 print-total-weekday-cell text-xs print:text-[6.5pt]">
                         {totals.otWeekday > 0 ? totals.otWeekday : 0}
                       </td>
-                      <td className="col-total-s px-1 text-center font-bold text-sky-300 bg-sky-500/10 print-total-sunday-cell text-xs print:text-[6.5pt]">
+                      <td className="col-total-s px-1 text-center font-bold tabular-nums text-sky-300 bg-sky-500/10 print-total-sunday-cell text-xs print:text-[6.5pt]">
                         {totals.otSunday > 0 ? totals.otSunday : 0}
                       </td>
                     </tr>

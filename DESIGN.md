@@ -44,6 +44,11 @@ typography:
     fontSize: "0.75rem"
     fontWeight: 600
     lineHeight: 1.35
+  caption:
+    fontFamily: "'Plus Jakarta Sans', system-ui, -apple-system, sans-serif"
+    fontSize: "0.6875rem"
+    fontWeight: 600
+    lineHeight: 1.3
 rounded:
   sm: "4px"
   md: "6px"

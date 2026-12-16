@@ -326,7 +326,7 @@ export default function UsersPage() {
                             {acc.username}
                           </span>
                           {isCurrent && (
-                            <span className="text-[10px] font-semibold text-emerald-400 bg-emerald-500/15 border border-emerald-500/30 px-1.5 py-0.5 rounded">
+                            <span className="text-[11px] font-semibold text-emerald-400 bg-emerald-500/15 border border-emerald-500/30 px-1.5 py-0.5 rounded">
                               Bạn
                             </span>
                           )}
@@ -342,7 +342,7 @@ export default function UsersPage() {
                           {acc.employee ? (
                             <span className="text-[11px] text-muted-foreground mt-0.5 flex items-center gap-1">
                               <span>Nhân sự:</span>
-                              <span className="font-mono font-semibold text-foreground/80">
+                              <span className="font-mono tabular-nums font-semibold text-foreground/80">
                                 {acc.employee.employee_code}
                               </span>
                               <span>- {acc.employee.full_name}</span>

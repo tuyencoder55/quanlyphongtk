@@ -57,7 +57,7 @@ export default function SupabaseStorageWidget({ collapsed = false }) {
             className="w-12 h-12 rounded-xl bg-secondary/40 hover:bg-secondary/70 border border-border/70 hover:border-cyan-500/40 flex flex-col items-center justify-center gap-0.5 transition-all group"
           >
             <Database className={`w-4 h-4 transition-transform group-hover:scale-110 ${iconGlow}`} />
-            <span className="text-[9px] font-bold text-slate-300 font-mono tracking-tighter">
+            <span className="text-[11px] font-bold text-slate-300 font-mono tabular-nums leading-none">
               {percentUsed}%
             </span>
           </button>
@@ -96,7 +96,7 @@ export default function SupabaseStorageWidget({ collapsed = false }) {
               </span>
             </div>
 
-            <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded border font-mono ${percentColor}`}>
+            <span className={`text-[11px] font-bold px-1.5 py-0.5 rounded border font-mono tabular-nums ${percentColor}`}>
               {percentUsed}%
             </span>
           </div>
@@ -111,14 +111,14 @@ export default function SupabaseStorageWidget({ collapsed = false }) {
 
           {/* Hàng 3: Chỉ số chi tiết */}
           <div className="flex items-center justify-between text-[11px] font-medium text-muted-foreground">
-            <div className="flex items-baseline gap-1 font-mono">
+            <div className="flex items-baseline gap-1 font-mono tabular-nums">
               <span className="text-foreground font-semibold">
                 {sizePretty}
               </span>
               <span>/ {maxMb} MB</span>
             </div>
 
-            <span className="text-[10px] text-slate-400 group-hover:text-cyan-400 transition-colors">
+            <span className="text-[11px] text-slate-400 group-hover:text-cyan-400 transition-colors">
               Gói Free
             </span>
           </div>

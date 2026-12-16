@@ -123,7 +123,7 @@ export default function Layout({ children }) {
                 <span className="font-bold text-sm tracking-tight text-white truncate">
                   PHÒNG THIẾT KẾ
                 </span>
-                <span className="text-[10px] text-muted-foreground truncate">
+                <span className="text-[11px] text-muted-foreground truncate">
                   Hệ thống Quản lý Nội bộ
                 </span>
               </div>
@@ -143,7 +143,7 @@ export default function Layout({ children }) {
         <div className="flex-1 py-4 px-3 space-y-4 overflow-y-auto">
           <div className="space-y-1">
             {!collapsed && (
-              <div className="px-3 mb-1.5 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground/70">
+              <div className="px-3 mb-1.5 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground/75">
                 Vận Hành
               </div>
             )}
@@ -173,7 +173,7 @@ export default function Layout({ children }) {
           {adminNavItems.length > 0 && (
             <div className="space-y-1 pt-2 border-t border-border/50">
               {!collapsed && (
-                <div className="px-3 mb-1.5 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground/70">
+                <div className="px-3 mb-1.5 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground/75">
                   Quản Trị
                 </div>
               )}
@@ -241,7 +241,7 @@ export default function Layout({ children }) {
                 </div>
                 <div className="flex items-center gap-1 mt-0.5">
                   <span
-                    className={`px-1.5 py-0.5 rounded text-[9px] font-bold uppercase tracking-wider ${
+                    className={`px-1.5 py-0.5 rounded text-[11px] font-semibold leading-none ${
                       isAdmin
                         ? 'bg-amber-500/15 text-amber-400 border border-amber-500/30'
                         : 'bg-slate-700/50 text-slate-300 border border-slate-600/40'
@@ -250,7 +250,7 @@ export default function Layout({ children }) {
                     {isAdmin ? 'Admin' : 'Thành viên'}
                   </span>
                   {canEdit && !isAdmin && (
-                    <span className="px-1.5 py-0.5 rounded text-[9px] bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+                    <span className="px-1.5 py-0.5 rounded text-[11px] font-semibold leading-none bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
                       Sửa
                     </span>
                   )}
