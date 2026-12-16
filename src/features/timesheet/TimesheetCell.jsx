@@ -182,10 +182,17 @@ function getContrastTextColor(hexColor) {
         )
       }
 
-      // Giờ làm bình thường
+      // Giờ làm bình thường: Số 8 mặc định ngày thường làm nhạt để ngày phép, giờ lẻ và tăng ca nổi bật
       if (valueHours > 0) {
+        const isDefaultWeekday8 = !isSunday && valueHours === 8
+        const valueColorClass = isDefaultWeekday8
+          ? 'font-normal text-muted-foreground/55 dark:text-muted-foreground/40'
+          : isSunday
+            ? 'font-bold text-sky-700 dark:text-sky-300'
+            : 'font-bold text-amber-700 dark:text-amber-300'
+
         return (
-          <span className="font-semibold tabular-nums text-foreground text-xs print-cell-value">
+          <span className={`tabular-nums text-xs print-cell-value ${valueColorClass}`}>
             {valueHours}
           </span>
         )
@@ -194,11 +201,11 @@ function getContrastTextColor(hexColor) {
       return null
     }
 
-    // Hàng Tăng ca (overtime)
+    // Hàng Tăng ca (overtime): Nổi bật rõ ràng cả trên Light và Dark Mode
     if (rowType === 'overtime') {
       if (valueHours > 0) {
         return (
-          <span className="font-semibold tabular-nums text-sky-600 dark:text-sky-400 text-xs print-cell-value">
+          <span className="font-extrabold tabular-nums text-blue-600 dark:text-sky-400 text-xs print-cell-value">
             {valueHours}
           </span>
         )
@@ -222,7 +229,7 @@ function getContrastTextColor(hexColor) {
         onClick={() => {
           if (canEdit) setIsOpen(!isOpen)
         }}
-        className={`w-full h-8 print:h-[18px] flex items-center justify-center text-center select-none transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:z-10 ${
+        className={`w-full h-[26px] print:h-[18px] flex items-center justify-center text-center select-none transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:z-10 ${
           canEdit ? 'cursor-pointer hover:ring-2 hover:ring-primary/60' : 'cursor-default'
         } ${
           isSunday 

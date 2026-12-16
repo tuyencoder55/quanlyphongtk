@@ -100,71 +100,71 @@ export default function TimesheetGrid({
         </div>
       </div>
 
-      {/* Tiêu đề góc trên biểu mẫu (Chỉ hiển thị trên màn hình Web, Ẩn khi In) */}
-      <div className="print:hidden p-4 border-b border-border/70 bg-secondary/30 flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-2.5">
-          <span className="font-bold text-sm text-foreground">
-            BỘ PHẬN: <span className="text-primary font-extrabold tracking-wide">{department?.nameVi || 'THIẾT KẾ'}</span>
-            <span className="text-muted-foreground text-xs ml-1 font-normal">({department?.nameZh || '设计部'})</span>
+      {/* Tiêu đề & chú thích gọn 1 dòng (Chỉ hiển thị trên màn hình Web, Ẩn khi In) */}
+      <div className="print:hidden px-3 py-1.5 border-b border-border/70 bg-secondary/40 flex flex-wrap items-center justify-between gap-2">
+        <div className="flex items-center gap-2 text-xs">
+          <span className="font-bold text-foreground">
+            <span className="text-primary">{department?.nameVi || 'THIẾT KẾ'}</span>
+            <span className="text-muted-foreground ml-1 font-normal">({department?.nameZh || '设计部'})</span>
           </span>
-          <span className="text-xs text-muted-foreground">|</span>
-          <span className="text-xs text-muted-foreground font-medium">
-            Kỳ tháng {String(period.month).padStart(2, '0')}/{period.year} ({days.length} ngày)
+          <span className="text-border">|</span>
+          <span className="text-muted-foreground font-medium tabular-nums">
+            Tháng {String(period.month).padStart(2, '0')}/{period.year} ({days.length} ngày)
           </span>
         </div>
 
-        {/* Chú thích màu mã nghỉ động */}
-        <div className="flex flex-wrap items-center gap-3 text-xs">
+        {/* Chú thích màu mã nghỉ động gọn */}
+        <div className="flex flex-wrap items-center gap-2.5 text-[11px]">
           {leaveTypes.map((lt) => (
-            <div key={lt.code} className="flex items-center gap-1.5">
+            <div key={lt.code} className="flex items-center gap-1" title={`${lt.name} ${lt.is_paid ? '(tính 8h công)' : '(không công)'}`}>
               <span 
-                className="w-auto min-w-[24px] px-1.5 h-5 rounded text-white flex items-center justify-center text-[11px] font-bold shadow-sm"
+                className="min-w-[20px] px-1 h-4 rounded text-white flex items-center justify-center text-[11px] font-bold leading-none"
                 style={{ backgroundColor: lt.color || '#e11d48' }}
               >
                 {lt.code}
               </span>
-              <span className="text-muted-foreground text-xs">
-                {lt.name} {lt.is_paid ? '(tính 8h công)' : '(không công)'}
+              <span className="text-muted-foreground hidden xl:inline">
+                {lt.name}
               </span>
             </div>
           ))}
-          <div className="flex items-center gap-1.5">
-            <span className="w-3 h-3 rounded bg-sky-500/20 border border-sky-500/40" />
-            <span className="text-muted-foreground text-[11px]">Chủ Nhật (CN)</span>
+          <div className="flex items-center gap-1">
+            <span className="w-3 h-3 rounded bg-sky-500/25 border border-sky-500/50" />
+            <span className="text-muted-foreground">CN</span>
           </div>
         </div>
       </div>
 
-      {/* Lưới Bảng Chấm Công Có Cuộn Ngang */}
-      <div className="overflow-x-auto overflow-y-auto max-h-[75vh] print:max-h-none print:overflow-visible">
+      {/* Lưới Bảng Chấm Công: Cố định hàng tiêu đề ngày & cột họ tên khi cuộn */}
+      <div className="overflow-x-auto overflow-y-auto max-h-[calc(100vh-165px)] print:max-h-none print:overflow-visible">
         <table className="w-full border-collapse text-xs select-none">
-          {/* HEADER BẢNG */}
-          <thead className="sticky top-0 z-30 bg-secondary/95 backdrop-blur-md shadow-sm">
+          {/* HEADER BẢNG CỐ ĐỊNH */}
+          <thead className="sticky top-0 z-30 bg-secondary shadow-sm">
             {/* Header Dòng 1: Số Ngày */}
             <tr className="border-b border-border/80 text-muted-foreground text-[11px]">
               {/* Cột Cố Định Bên Trái: Desktop ghim cả 3 cột, Mobile chỉ ghim Họ Tên để chừa chỗ vuốt ngày */}
-              <th rowSpan={3} className="col-stt md:sticky md:left-0 md:z-40 bg-secondary border-r border-border/80 px-1 py-1.5 w-10 md:w-12 text-center font-bold">
+              <th rowSpan={3} className="col-stt md:sticky md:left-0 md:z-40 bg-secondary border-r border-border/80 px-1 py-1 w-10 md:w-12 text-center font-bold">
                 <div>STT</div>
-                <div className="text-[10px] print:text-[5pt] text-muted-foreground/60 font-normal">序号</div>
+                <div className="text-[10px] print:text-[5pt] text-muted-foreground/70 font-normal leading-tight">序号</div>
               </th>
-              <th rowSpan={3} className="col-code md:sticky md:left-12 md:z-40 bg-secondary border-r border-border/80 px-1 py-1.5 w-20 md:w-24 text-center font-bold">
+              <th rowSpan={3} className="col-code md:sticky md:left-12 md:z-40 bg-secondary border-r border-border/80 px-1 py-1 w-20 md:w-24 text-center font-bold">
                 <div>MÃ SỐ</div>
-                <div className="text-[10px] print:text-[5pt] text-muted-foreground/60 font-normal">编号</div>
+                <div className="text-[10px] print:text-[5pt] text-muted-foreground/70 font-normal leading-tight">编号</div>
               </th>
-              <th rowSpan={3} className="col-name sticky left-0 md:left-36 z-40 bg-secondary border-r border-border/80 px-2 py-1.5 min-w-[120px] md:w-48 text-left print:text-center font-bold">
+              <th rowSpan={3} className="col-name sticky left-0 md:left-36 z-40 bg-secondary border-r-2 border-border px-2 py-1 min-w-[120px] md:w-44 text-left print:text-center font-bold">
                 <div>HỌ TÊN</div>
-                <div className="text-[10px] print:text-[5pt] text-muted-foreground/60 font-normal">越南姓名</div>
+                <div className="text-[10px] print:text-[5pt] text-muted-foreground/70 font-normal leading-tight">越南姓名</div>
               </th>
-              <th rowSpan={3} className="col-type border-r border-border/80 px-1 py-1.5 w-16 text-center font-bold">
+              <th rowSpan={3} className="col-type border-r border-border/80 px-1 py-1 w-14 text-center font-bold">
                 <div>LOẠI</div>
-                <div className="text-[10px] print:text-[5pt] text-muted-foreground/60 font-normal">班次</div>
+                <div className="text-[10px] print:text-[5pt] text-muted-foreground/70 font-normal leading-tight">班次</div>
               </th>
 
               {/* Các Cột Ngày */}
               {days.map((d) => (
                 <th
                   key={d.day}
-                  className={`col-day border-r border-border/60 px-0.5 py-1 text-center min-w-[34px] font-bold tabular-nums ${
+                  className={`col-day border-r border-border/60 px-0.5 py-0.5 text-center min-w-[32px] font-bold tabular-nums ${
                     d.isSunday 
                       ? 'bg-sky-600 text-white font-extrabold print-sunday-hdr' 
                       : 'text-foreground'
@@ -177,13 +177,13 @@ export default function TimesheetGrid({
               {/* 2 Cột Tổng Bên Phải */}
               <th
                 rowSpan={2}
-                className="col-total-w border-r border-border/80 px-1 py-1 text-center min-w-[70px] bg-rose-700 text-white font-bold print-total-weekday-hdr leading-tight text-[11px] print:text-[6pt]"
+                className="col-total-w border-r border-border/80 px-1 py-0.5 text-center min-w-[66px] bg-rose-700 text-white font-bold print-total-weekday-hdr leading-tight text-[11px] print:text-[6pt]"
               >
                 Tổng Ngày Thường
               </th>
               <th
                 rowSpan={2}
-                className="col-total-s px-1 py-1 text-center min-w-[65px] bg-sky-600 text-white font-bold print-total-sunday-hdr leading-tight text-[11px] print:text-[6pt]"
+                className="col-total-s px-1 py-0.5 text-center min-w-[60px] bg-sky-600 text-white font-bold print-total-sunday-hdr leading-tight text-[11px] print:text-[6pt]"
               >
                 Tổng ngày CN
               </th>
@@ -248,14 +248,22 @@ export default function TimesheetGrid({
                   otSunday: 0,
                 }
 
+                const isAltRow = index % 2 === 1
+                const stickyBg = isAltRow ? 'bg-slate-50 dark:bg-[#0d1424]' : 'bg-card'
+                const rowBandBg = isAltRow ? 'bg-slate-50/70 dark:bg-secondary/20' : ''
+
                 return (
                   <React.Fragment key={emp.id}>
-                    {/* HÀNG 1: ĐI LÀM (work - 上班) */}
-                    <tr className="hover:bg-secondary/40 transition-colors border-t-2 border-border/80">
+                    {/* HÀNG 1: ĐI LÀM (work - 上班) — Đường kẻ ngăn cách giữa các nhân viên đậm rõ ràng */}
+                    <tr className={`hover:bg-secondary/40 transition-colors ${rowBandBg} ${
+                      index === 0
+                        ? 'border-t border-border'
+                        : 'border-t-2 border-slate-400/90 dark:border-slate-500/80'
+                    }`}>
                       {/* STT */}
                       <td
                         rowSpan={2}
-                        className="col-stt md:sticky md:left-0 md:z-20 bg-card border-r border-border/80 px-1 text-center font-bold tabular-nums text-foreground text-xs print:text-[6.5pt]"
+                        className={`col-stt md:sticky md:left-0 md:z-20 ${stickyBg} border-r border-border/80 px-1 text-center font-bold tabular-nums text-foreground text-xs print:text-[6.5pt]`}
                       >
                         {index + 1}
                       </td>
@@ -263,7 +271,7 @@ export default function TimesheetGrid({
                       {/* Mã Số */}
                       <td
                         rowSpan={2}
-                        className="col-code md:sticky md:left-12 md:z-20 bg-card border-r border-border/80 px-1 text-center font-mono tabular-nums font-bold text-foreground print-emp-code text-xs print:text-[6.5pt]"
+                        className={`col-code md:sticky md:left-12 md:z-20 ${stickyBg} border-r border-border/80 px-1 text-center font-mono tabular-nums font-bold text-foreground print-emp-code text-xs print:text-[6.5pt]`}
                       >
                         {emp.employee_code}
                       </td>
@@ -271,14 +279,14 @@ export default function TimesheetGrid({
                       {/* Họ Tên: Tiếng Việt trên, Chữ Hán dưới */}
                       <td
                         rowSpan={2}
-                        className="col-name sticky left-0 md:left-36 z-20 bg-card border-r border-border/80 px-2 py-1 text-center"
+                        className={`col-name sticky left-0 md:left-36 z-20 ${stickyBg} border-r-2 border-border px-2 py-0.5 text-center`}
                       >
                         <div className="flex flex-col items-center justify-center">
                           <span className="font-bold text-foreground tracking-tight text-xs print-emp-name leading-tight">
                             {emp.full_name}
                           </span>
                           {emp.chinese_name && (
-                            <span className="text-[11px] text-muted-foreground font-medium mt-0.5 print-emp-zh leading-tight">
+                            <span className="text-[11px] text-muted-foreground font-medium print-emp-zh leading-tight">
                               {emp.chinese_name}
                             </span>
                           )}
@@ -286,7 +294,7 @@ export default function TimesheetGrid({
                       </td>
 
                       {/* Nhãn hàng: 上班 (Công) */}
-                      <td className="col-type border-r border-border/80 px-0.5 py-0.5 text-center font-bold text-emerald-400 bg-emerald-500/5 print-row-work text-xs print:text-[6.5pt]">
+                      <td className="col-type border-r border-border/80 px-0.5 py-0.5 text-center font-bold text-emerald-700 dark:text-emerald-400 bg-emerald-500/5 print-row-work text-[11px] print:text-[6.5pt]">
                         上班
                       </td>
 
@@ -327,10 +335,10 @@ export default function TimesheetGrid({
                       </td>
                     </tr>
 
-                    {/* HÀNG 2: TĂNG CA (overtime - 加班) */}
-                    <tr className="hover:bg-secondary/40 transition-colors border-b border-border/70">
+                    {/* HÀNG 2: TĂNG CA (overtime - 加班) — Đường kẻ nhẹ bên trong cùng 1 nhân viên */}
+                    <tr className={`hover:bg-secondary/40 transition-colors ${rowBandBg} border-t border-border/35`}>
                       {/* Nhãn hàng: 加班 (Tăng ca) */}
-                      <td className="col-type border-r border-border/80 px-0.5 py-0.5 text-center font-bold text-sky-400 bg-sky-500/5 print-row-ot text-xs print:text-[6.5pt]">
+                      <td className="col-type border-r border-border/80 px-0.5 py-0.5 text-center font-bold text-sky-700 dark:text-sky-400 bg-sky-500/5 print-row-ot text-[11px] print:text-[6.5pt]">
                         加班
                       </td>
 

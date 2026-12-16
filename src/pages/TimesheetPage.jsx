@@ -308,16 +308,17 @@ export default function TimesheetPage() {
   }
 
   return (
-    <div className="space-y-4 max-w-[1700px] mx-auto">
-      {/* THANH ĐIỀU HƯỚNG KỲ (CHỌN THÁNG / NĂM) - ẨN KHI IN */}
-      <div className="no-print bg-card border border-border/70 rounded-2xl p-4 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
-        {/* Bộ chọn tháng năm */}
-        <div className="flex flex-wrap items-center gap-2 sm:gap-3">
-          <div className="flex items-center gap-1 bg-secondary/80 p-1 rounded-xl border border-border/60">
+    <div className="space-y-2.5 max-w-[1750px] mx-auto">
+      {/* THANH CÔNG CỤ GỘP GỌN (KỲ + BỘ PHẬN + THAO TÁC) - ẨN KHI IN */}
+      <div className="no-print bg-card border border-border/70 rounded-xl px-3 py-2 shadow-sm flex flex-wrap items-center justify-between gap-2">
+        {/* Bên trái: Bộ chọn Tháng/Năm + Chuyển nhanh Bộ phận */}
+        <div className="flex flex-wrap items-center gap-2">
+          <div className="flex items-center gap-0.5 bg-secondary/80 p-0.5 rounded-lg border border-border/60">
             <button
               onClick={handlePrevMonth}
+              aria-label="Tháng trước"
               title="Tháng trước"
-              className="p-1.5 rounded-lg hover:bg-card text-muted-foreground hover:text-foreground transition-colors"
+              className="p-1.5 rounded-md hover:bg-card text-muted-foreground hover:text-foreground transition-colors"
             >
               <ChevronLeft className="w-4 h-4" />
             </button>
@@ -326,7 +327,7 @@ export default function TimesheetPage() {
             <select
               value={selectedMonth}
               onChange={(e) => setSelectedMonth(Number(e.target.value))}
-              className="bg-transparent font-bold text-sm text-foreground px-2 py-1 outline-none cursor-pointer"
+              className="bg-transparent font-bold text-xs sm:text-sm text-foreground px-1.5 py-1 outline-none cursor-pointer tabular-nums"
             >
               {Array.from({ length: 12 }, (_, i) => i + 1).map((m) => (
                 <option key={m} value={m} className="bg-card text-foreground">
@@ -339,7 +340,7 @@ export default function TimesheetPage() {
             <select
               value={selectedYear}
               onChange={(e) => setSelectedYear(Number(e.target.value))}
-              className="bg-transparent font-bold text-sm text-foreground px-2 py-1 outline-none cursor-pointer border-l border-border/60"
+              className="bg-transparent font-bold text-xs sm:text-sm text-foreground px-1.5 py-1 outline-none cursor-pointer border-l border-border/60 tabular-nums"
             >
               {[2024, 2025, 2026, 2027, 2028, 2029, 2030].map((y) => (
                 <option key={y} value={y} className="bg-card text-foreground">
@@ -350,8 +351,9 @@ export default function TimesheetPage() {
 
             <button
               onClick={handleNextMonth}
+              aria-label="Tháng sau"
               title="Tháng sau"
-              className="p-1.5 rounded-lg hover:bg-card text-muted-foreground hover:text-foreground transition-colors"
+              className="p-1.5 rounded-md hover:bg-card text-muted-foreground hover:text-foreground transition-colors"
             >
               <ChevronRight className="w-4 h-4" />
             </button>
@@ -360,19 +362,52 @@ export default function TimesheetPage() {
           {/* Nút về tháng hiện tại */}
           <button
             onClick={handleCurrentMonth}
-            className="px-3 py-2 rounded-xl text-xs font-semibold bg-secondary/60 hover:bg-secondary text-muted-foreground hover:text-foreground border border-border/50 transition-colors"
+            className="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-secondary/60 hover:bg-secondary text-muted-foreground hover:text-foreground border border-border/50 transition-colors"
           >
             Tháng hiện tại
           </button>
+
+          {/* Chuyển đổi Bộ phận (gọn trong cùng 1 thanh) */}
+          <div className="flex items-center bg-secondary/80 p-0.5 rounded-lg border border-border/60 text-xs font-semibold">
+            <button
+              type="button"
+              onClick={() => setActiveDepartment('TK')}
+              className={`px-2.5 py-1 rounded-md transition-all flex items-center gap-1.5 ${
+                activeDepartment === 'TK'
+                  ? 'bg-blue-600 text-white shadow-sm font-bold'
+                  : 'text-muted-foreground hover:text-foreground'
+              }`}
+            >
+              <span>Thiết Kế</span>
+              <span className="text-[11px] opacity-80 tabular-nums">
+                ({employees.filter(e => (e.department || 'TK') === 'TK').length})
+              </span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setActiveDepartment('CTP')}
+              className={`px-2.5 py-1 rounded-md transition-all flex items-center gap-1.5 ${
+                activeDepartment === 'CTP'
+                  ? 'bg-purple-600 text-white shadow-sm font-bold'
+                  : 'text-muted-foreground hover:text-foreground'
+              }`}
+            >
+              <span>CTP</span>
+              <span className="text-[11px] opacity-80 tabular-nums">
+                ({employees.filter(e => e.department === 'CTP').length})
+              </span>
+            </button>
+          </div>
         </div>
 
-        {/* Trạng thái kỳ & Các nút thao tác (In, Xuất Excel, Tạo kỳ) */}
-        <div className="flex flex-wrap items-center gap-2">
+        {/* Bên phải: Trạng thái lưu & Các nút thao tác */}
+        <div className="flex flex-wrap items-center gap-1.5">
           {period ? (
             <>
               {/* Trạng thái đồng bộ Cloud khi vừa chấm công */}
               {canEdit && syncStatus !== 'idle' && (
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-secondary/70 border border-border/60 text-xs font-medium">
+                <span className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-secondary/70 border border-border/60 text-xs font-medium">
                   {syncStatus === 'saving' ? (
                     <>
                       <Loader2 className="w-3.5 h-3.5 animate-spin text-primary" />
@@ -381,7 +416,7 @@ export default function TimesheetPage() {
                   ) : (
                     <>
                       <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
-                      <span className="text-emerald-700 dark:text-emerald-400">Đã lưu Cloud</span>
+                      <span className="text-emerald-700 dark:text-emerald-400">Đã lưu</span>
                     </>
                   )}
                 </span>
@@ -391,19 +426,19 @@ export default function TimesheetPage() {
               <button
                 onClick={handlePrint}
                 title="In biểu mẫu trực tiếp ra máy in hoặc lưu PDF khổ A4 ngang"
-                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-secondary/80 hover:bg-secondary text-foreground border border-border/60 hover:border-primary/50 transition-all shadow-sm"
+                className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-secondary/80 hover:bg-secondary text-foreground border border-border/60 hover:border-primary/50 transition-all"
               >
-                <Printer className="w-4 h-4 text-blue-600 dark:text-blue-400" />
-                <span>In Biểu Mẫu (A4)</span>
+                <Printer className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" />
+                <span>In (A4)</span>
               </button>
 
               {/* Nút Xuất file Excel */}
               <button
                 onClick={handleExportExcel}
                 title="Xuất biểu chấm công ra file Excel (.xlsx) chuẩn khổ in A4 ngang"
-                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 hover:border-emerald-500/50 transition-all shadow-sm"
+                className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 hover:border-emerald-500/50 transition-all"
               >
-                <FileSpreadsheet className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+                <FileSpreadsheet className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
                 <span>Xuất Excel ({departmentInfo.code})</span>
               </button>
 
@@ -413,7 +448,7 @@ export default function TimesheetPage() {
                   onClick={handleFillDefault8h}
                   disabled={filling}
                   title={`Tự động điền 8h cho toàn bộ ngày thường của ${departmentInfo.label}`}
-                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium text-muted-foreground hover:text-foreground hover:bg-secondary/60 border border-border/50 transition-all disabled:opacity-50"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium text-muted-foreground hover:text-foreground hover:bg-secondary/60 border border-border/50 transition-all disabled:opacity-50"
                 >
                   {filling ? (
                     <Loader2 className="w-3.5 h-3.5 animate-spin text-amber-500" />
@@ -429,15 +464,15 @@ export default function TimesheetPage() {
                 <button
                   onClick={() => setShowLeaveConfigModal(true)}
                   title="Thêm loại phép mới hoặc cấu hình quy tắc tính 8h công"
-                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-rose-500/15 hover:bg-rose-500/25 text-rose-700 dark:text-rose-300 border border-rose-500/30 hover:border-rose-500/50 transition-all shadow-sm"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-rose-500/15 hover:bg-rose-500/25 text-rose-700 dark:text-rose-300 border border-rose-500/30 hover:border-rose-500/50 transition-all"
                 >
-                  <SlidersHorizontal className="w-4 h-4 text-rose-600 dark:text-rose-400" />
-                  <span>Cấu Hình Loại Phép</span>
+                  <SlidersHorizontal className="w-3.5 h-3.5 text-rose-600 dark:text-rose-400" />
+                  <span>Loại Phép</span>
                 </button>
               )}
             </>
           ) : (
-            <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-400 text-xs font-semibold">
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-500/10 border border-amber-500/20 text-amber-600 dark:text-amber-400 text-xs font-semibold">
               <AlertCircle className="w-4 h-4" />
               <span>Chưa có biểu công tháng {selectedMonth}/{selectedYear}</span>
             </div>
@@ -448,59 +483,22 @@ export default function TimesheetPage() {
             <button
               onClick={handleCreatePeriod}
               disabled={creating}
-              className="inline-flex items-center gap-2 px-4 py-2 bg-primary hover:bg-primary/90 text-primary-foreground font-semibold rounded-xl text-xs shadow-md shadow-primary/25 transition-all disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-primary hover:bg-primary/90 text-primary-foreground font-semibold rounded-lg text-xs shadow-sm transition-all disabled:opacity-50"
             >
               {creating ? (
                 <>
-                  <Loader2 className="w-4 h-4 animate-spin" />
+                  <Loader2 className="w-3.5 h-3.5 animate-spin" />
                   <span>Đang khởi tạo...</span>
                 </>
               ) : (
                 <>
-                  <PlusCircle className="w-4 h-4" />
+                  <PlusCircle className="w-3.5 h-3.5" />
                   <span>Tạo Biểu Chấm Công Tháng {selectedMonth}/{selectedYear}</span>
                 </>
               )}
             </button>
           )}
         </div>
-      </div>
-
-      {/* THANH TAB CHUYỂN ĐỔI BỘ PHẬN (PHƯƠNG ÁN B) - ẨN KHI IN */}
-      <div className="no-print flex flex-wrap items-center gap-2.5">
-        <button
-          onClick={() => setActiveDepartment('TK')}
-          className={`flex items-center gap-2.5 px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all ${
-            activeDepartment === 'TK'
-              ? 'bg-blue-600 text-white shadow-md shadow-blue-500/25 ring-2 ring-blue-400/40'
-              : 'bg-card hover:bg-secondary text-muted-foreground hover:text-foreground border border-border/70'
-          }`}
-        >
-          <span className="text-base">🎨</span>
-          <div className="text-left">
-            <div>Phòng Thiết Kế (设计部)</div>
-            <div className="text-[10px] font-normal opacity-80">
-              {employees.filter(e => (e.department || 'TK') === 'TK').length} nhân sự
-            </div>
-          </div>
-        </button>
-
-        <button
-          onClick={() => setActiveDepartment('CTP')}
-          className={`flex items-center gap-2.5 px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all ${
-            activeDepartment === 'CTP'
-              ? 'bg-purple-600 text-white shadow-md shadow-purple-500/25 ring-2 ring-purple-400/40'
-              : 'bg-card hover:bg-secondary text-muted-foreground hover:text-foreground border border-border/70'
-          }`}
-        >
-          <span className="text-base">🖨️</span>
-          <div className="text-left">
-            <div>Bộ Phận CTP (CTP部)</div>
-            <div className="text-[10px] font-normal opacity-80">
-              {employees.filter(e => e.department === 'CTP').length} nhân sự
-            </div>
-          </div>
-        </button>
       </div>
 
       {/* VÙNG HIỂN THỊ BẢNG HOẶC TRẠNG THÁI CHỜ */}
