@@ -142,16 +142,16 @@ export default function TimesheetGrid({
           <thead className="sticky top-0 z-30 bg-secondary/95 backdrop-blur-md shadow-sm">
             {/* Header Dòng 1: Số Ngày */}
             <tr className="border-b border-border/80 text-muted-foreground text-[11px]">
-              {/* Cột Cố Định Bên Trái */}
-              <th rowSpan={3} className="col-stt sticky left-0 z-40 bg-secondary border-r border-border/80 px-1 py-1.5 w-12 text-center font-bold">
+              {/* Cột Cố Định Bên Trái: Desktop ghim cả 3 cột, Mobile chỉ ghim Họ Tên để chừa chỗ vuốt ngày */}
+              <th rowSpan={3} className="col-stt md:sticky md:left-0 md:z-40 bg-secondary border-r border-border/80 px-1 py-1.5 w-10 md:w-12 text-center font-bold">
                 <div>STT</div>
                 <div className="text-[10px] print:text-[5pt] text-muted-foreground/60 font-normal">序号</div>
               </th>
-              <th rowSpan={3} className="col-code sticky left-12 z-40 bg-secondary border-r border-border/80 px-1 py-1.5 w-24 text-center font-bold">
+              <th rowSpan={3} className="col-code md:sticky md:left-12 md:z-40 bg-secondary border-r border-border/80 px-1 py-1.5 w-20 md:w-24 text-center font-bold">
                 <div>MÃ SỐ</div>
                 <div className="text-[10px] print:text-[5pt] text-muted-foreground/60 font-normal">编号</div>
               </th>
-              <th rowSpan={3} className="col-name sticky left-36 z-40 bg-secondary border-r border-border/80 px-2 py-1.5 w-48 text-left print:text-center font-bold">
+              <th rowSpan={3} className="col-name sticky left-0 md:left-36 z-40 bg-secondary border-r border-border/80 px-2 py-1.5 min-w-[120px] md:w-48 text-left print:text-center font-bold">
                 <div>HỌ TÊN</div>
                 <div className="text-[10px] print:text-[5pt] text-muted-foreground/60 font-normal">越南姓名</div>
               </th>
@@ -255,7 +255,7 @@ export default function TimesheetGrid({
                       {/* STT */}
                       <td
                         rowSpan={2}
-                        className="col-stt sticky left-0 z-20 bg-card border-r border-border/80 px-1 text-center font-bold text-foreground text-xs print:text-[6.5pt]"
+                        className="col-stt md:sticky md:left-0 md:z-20 bg-card border-r border-border/80 px-1 text-center font-bold tabular-nums text-foreground text-xs print:text-[6.5pt]"
                       >
                         {index + 1}
                       </td>
@@ -263,7 +263,7 @@ export default function TimesheetGrid({
                       {/* Mã Số */}
                       <td
                         rowSpan={2}
-                        className="col-code sticky left-12 z-20 bg-card border-r border-border/80 px-1 text-center font-mono font-bold text-foreground print-emp-code text-xs print:text-[6.5pt]"
+                        className="col-code md:sticky md:left-12 md:z-20 bg-card border-r border-border/80 px-1 text-center font-mono tabular-nums font-bold text-foreground print-emp-code text-xs print:text-[6.5pt]"
                       >
                         {emp.employee_code}
                       </td>
@@ -271,7 +271,7 @@ export default function TimesheetGrid({
                       {/* Họ Tên: Tiếng Việt trên, Chữ Hán dưới */}
                       <td
                         rowSpan={2}
-                        className="col-name sticky left-36 z-20 bg-card border-r border-border/80 px-2 py-1 text-center"
+                        className="col-name sticky left-0 md:left-36 z-20 bg-card border-r border-border/80 px-2 py-1 text-center"
                       >
                         <div className="flex flex-col items-center justify-center">
                           <span className="font-bold text-foreground tracking-tight text-xs print-emp-name leading-tight">

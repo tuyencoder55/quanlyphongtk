@@ -410,13 +410,14 @@ export default function UsersPage() {
                       </td>
 
                       {/* Thao tác */}
-                      <td className="py-3.5 px-4 text-center">
+                      <td className="py-3 px-4 text-center">
                         <div className="flex items-center justify-center gap-1">
                           {/* Nút Reset mật khẩu về mặc định 123456 */}
                           <button
                             onClick={() => handleResetPasswordDefault(acc)}
+                            aria-label={`Reset mật khẩu ${acc.username}`}
                             title="Reset mật khẩu về mặc định (123456)"
-                            className="p-1.5 rounded-lg text-cyan-400 hover:bg-cyan-500/10 transition-colors"
+                            className="min-w-[36px] min-h-[36px] inline-flex items-center justify-center rounded-lg text-cyan-400 hover:bg-cyan-500/10 transition-colors"
                           >
                             <RotateCcw className="w-4 h-4" />
                           </button>
@@ -427,8 +428,9 @@ export default function UsersPage() {
                               setAccountForPassword(acc)
                               setPasswordModalOpen(true)
                             }}
+                            aria-label={`Đổi mật khẩu ${acc.username}`}
                             title="Đổi mật khẩu tuỳ chọn cho tài khoản này"
-                            className="p-1.5 rounded-lg text-amber-400 hover:bg-amber-500/10 transition-colors"
+                            className="min-w-[36px] min-h-[36px] inline-flex items-center justify-center rounded-lg text-amber-400 hover:bg-amber-500/10 transition-colors"
                           >
                             <KeyRound className="w-4 h-4" />
                           </button>
@@ -437,8 +439,9 @@ export default function UsersPage() {
                           {!isCurrent && (
                             <button
                               onClick={() => handleToggleLock(acc)}
+                              aria-label={isLocked ? `Mở khoá ${acc.username}` : `Khoá ${acc.username}`}
                               title={isLocked ? 'Mở khoá tài khoản' : 'Khoá tài khoản (Chặn đăng nhập)'}
-                              className={`p-1.5 rounded-lg transition-colors ${
+                              className={`min-w-[36px] min-h-[36px] inline-flex items-center justify-center rounded-lg transition-colors ${
                                 isLocked
                                   ? 'text-emerald-400 hover:bg-emerald-500/10'
                                   : 'text-rose-400 hover:bg-rose-500/10'
@@ -454,8 +457,9 @@ export default function UsersPage() {
                               setSelectedAccount(acc)
                               setUserModalOpen(true)
                             }}
+                            aria-label={`Chỉnh sửa phân quyền ${acc.username}`}
                             title="Chỉnh sửa phân quyền & thông tin"
-                            className="p-1.5 rounded-lg text-muted-foreground hover:text-primary hover:bg-primary/10 transition-colors"
+                            className="min-w-[36px] min-h-[36px] inline-flex items-center justify-center rounded-lg text-muted-foreground hover:text-primary hover:bg-primary/10 transition-colors"
                           >
                             <Edit className="w-4 h-4" />
                           </button>
@@ -464,8 +468,9 @@ export default function UsersPage() {
                           {!isCurrent && (
                             <button
                               onClick={() => handleDeleteAccount(acc)}
+                              aria-label={`Xoá tài khoản ${acc.username}`}
                               title="Xoá tài khoản này"
-                              className="p-1.5 rounded-lg text-muted-foreground hover:text-rose-400 hover:bg-rose-500/10 transition-colors"
+                              className="min-w-[36px] min-h-[36px] inline-flex items-center justify-center rounded-lg text-muted-foreground hover:text-rose-400 hover:bg-rose-500/10 transition-colors"
                             >
                               <Trash2 className="w-4 h-4" />
                             </button>

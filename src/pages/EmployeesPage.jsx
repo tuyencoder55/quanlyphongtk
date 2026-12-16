@@ -1,14 +1,14 @@
 import React, { useState, useEffect } from 'react'
 import { useAuthStore } from '@/store/useAuthStore'
-import { 
-  Users, 
-  UserPlus, 
-  Search, 
-  Edit, 
-  UserX, 
-  RotateCcw, 
-  Loader2, 
-  CheckCircle2, 
+import {
+  Users,
+  UserPlus,
+  Search,
+  Edit,
+  UserX,
+  RotateCcw,
+  Loader2,
+  CheckCircle2,
   AlertCircle,
   Hash,
   Languages,
@@ -107,16 +107,16 @@ export default function EmployeesPage() {
 
   // Lọc dữ liệu theo từ khoá, trạng thái và bộ phận
   const filteredEmployees = employees.filter((emp) => {
-    const matchesSearch = 
+    const matchesSearch =
       emp.employee_code.toLowerCase().includes(searchTerm.toLowerCase()) ||
       emp.full_name.toLowerCase().includes(searchTerm.toLowerCase()) ||
       (emp.chinese_name && emp.chinese_name.toLowerCase().includes(searchTerm.toLowerCase()))
 
-    const matchesStatus = 
+    const matchesStatus =
       statusFilter === 'all' || emp.status === statusFilter
 
     const empDept = emp.department || 'TK'
-    const matchesDept = 
+    const matchesDept =
       departmentFilter === 'all' || empDept === departmentFilter
 
     return matchesSearch && matchesStatus && matchesDept
@@ -169,31 +169,28 @@ export default function EmployeesPage() {
             <span className="text-muted-foreground font-medium mr-1">Bộ phận:</span>
             <button
               onClick={() => setDepartmentFilter('all')}
-              className={`px-3 py-1 rounded-lg text-xs font-semibold transition-all ${
-                departmentFilter === 'all'
+              className={`px-3 py-1 rounded-lg text-xs font-semibold transition-all ${departmentFilter === 'all'
                   ? 'bg-primary text-primary-foreground shadow-sm'
                   : 'bg-secondary/60 text-muted-foreground hover:text-foreground hover:bg-secondary'
-              }`}
+                }`}
             >
               Tất cả ({employees.length})
             </button>
             <button
               onClick={() => setDepartmentFilter('TK')}
-              className={`px-3 py-1 rounded-lg text-xs font-semibold transition-all ${
-                departmentFilter === 'TK'
+              className={`px-3 py-1 rounded-lg text-xs font-semibold transition-all ${departmentFilter === 'TK'
                   ? 'bg-blue-600 text-white shadow-sm'
                   : 'bg-secondary/60 text-muted-foreground hover:text-foreground hover:bg-secondary'
-              }`}
+                }`}
             >
               Phòng Thiết Kế ({employees.filter(e => (e.department || 'TK') === 'TK').length})
             </button>
             <button
               onClick={() => setDepartmentFilter('CTP')}
-              className={`px-3 py-1 rounded-lg text-xs font-semibold transition-all ${
-                departmentFilter === 'CTP'
+              className={`px-3 py-1 rounded-lg text-xs font-semibold transition-all ${departmentFilter === 'CTP'
                   ? 'bg-purple-600 text-white shadow-sm'
                   : 'bg-secondary/60 text-muted-foreground hover:text-foreground hover:bg-secondary'
-              }`}
+                }`}
             >
               Bộ Phận CTP ({employees.filter(e => e.department === 'CTP').length})
             </button>
@@ -205,31 +202,28 @@ export default function EmployeesPage() {
             <div className="flex items-center bg-secondary/70 p-0.5 rounded-lg border border-border/60">
               <button
                 onClick={() => setStatusFilter('all')}
-                className={`px-2.5 py-1 rounded-md transition-all font-medium ${
-                  statusFilter === 'all'
+                className={`px-2.5 py-1 rounded-md transition-all font-medium ${statusFilter === 'all'
                     ? 'bg-card text-foreground shadow-sm'
                     : 'text-muted-foreground hover:text-foreground'
-                }`}
+                  }`}
               >
                 Tất cả ({employees.length})
               </button>
               <button
                 onClick={() => setStatusFilter('active')}
-                className={`px-2.5 py-1 rounded-md transition-all font-medium ${
-                  statusFilter === 'active'
+                className={`px-2.5 py-1 rounded-md transition-all font-medium ${statusFilter === 'active'
                     ? 'bg-card text-foreground shadow-sm'
                     : 'text-muted-foreground hover:text-foreground'
-                }`}
+                  }`}
               >
                 Đang làm ({employees.filter(e => e.status === 'active').length})
               </button>
               <button
                 onClick={() => setStatusFilter('inactive')}
-                className={`px-2.5 py-1 rounded-md transition-all font-medium ${
-                  statusFilter === 'inactive'
+                className={`px-2.5 py-1 rounded-md transition-all font-medium ${statusFilter === 'inactive'
                     ? 'bg-card text-foreground shadow-sm'
                     : 'text-muted-foreground hover:text-foreground'
-                }`}
+                  }`}
               >
                 Đã nghỉ ({employees.filter(e => e.status === 'inactive').length})
               </button>
@@ -252,8 +246,8 @@ export default function EmployeesPage() {
             </div>
             <h4 className="text-sm font-semibold text-foreground">Không tìm thấy nhân viên nào</h4>
             <p className="text-xs text-muted-foreground mt-1 max-w-sm mx-auto">
-              {searchTerm 
-                ? 'Không có kết quả khớp với từ khoá tìm kiếm của bạn.' 
+              {searchTerm
+                ? 'Không có kết quả khớp với từ khoá tìm kiếm của bạn.'
                 : 'Chưa có nhân viên nào trong danh sách. Hãy bấm nút Thêm Nhân Viên Mới để bắt đầu.'}
             </p>
             {canEdit && !searchTerm && (
@@ -293,11 +287,10 @@ export default function EmployeesPage() {
                   const linkedAccount = accounts.find((a) => a.employeeId === emp.id)
 
                   return (
-                    <tr 
-                      key={emp.id} 
-                      className={`hover:bg-secondary/30 transition-colors ${
-                        !isActive ? 'opacity-65' : ''
-                      }`}
+                    <tr
+                      key={emp.id}
+                      className={`hover:bg-secondary/30 transition-colors ${!isActive ? 'opacity-65' : ''
+                        }`}
                     >
                       {/* STT */}
                       <td className="py-3.5 px-4 text-center text-muted-foreground font-medium">
@@ -349,9 +342,8 @@ export default function EmployeesPage() {
                             <div className="inline-flex items-center justify-center gap-1">
                               <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-blue-500/10 border border-blue-500/20 text-xs">
                                 <span
-                                  className={`w-1.5 h-1.5 rounded-full ${
-                                    !linkedAccount.isLocked ? 'bg-emerald-400' : 'bg-rose-400'
-                                  }`}
+                                  className={`w-1.5 h-1.5 rounded-full ${!linkedAccount.isLocked ? 'bg-emerald-400' : 'bg-rose-400'
+                                    }`}
                                 />
                                 <span className="font-mono font-semibold text-blue-400">
                                   {linkedAccount.username}
@@ -400,11 +392,10 @@ export default function EmployeesPage() {
                       {/* Trạng thái */}
                       <td className="py-3.5 px-4 text-center">
                         <span
-                          className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold ${
-                            isActive
+                          className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold ${isActive
                               ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30'
                               : 'bg-slate-700/40 text-slate-400 border border-slate-600/40'
-                          }`}
+                            }`}
                         >
                           <span className={`w-1.5 h-1.5 rounded-full ${isActive ? 'bg-emerald-400' : 'bg-slate-400'}`} />
                           {isActive ? 'Đang làm việc' : 'Đã nghỉ việc'}
@@ -418,8 +409,8 @@ export default function EmployeesPage() {
 
                       {/* Thao tác */}
                       {(canEdit || canDelete) && (
-                        <td className="py-3.5 px-4 text-center">
-                          <div className="flex items-center justify-center gap-1">
+                        <td className="py-3 px-4 text-center">
+                          <div className="flex items-center justify-center gap-1.5">
                             {/* Nút sửa */}
                             {canEdit && (
                               <button
@@ -427,8 +418,9 @@ export default function EmployeesPage() {
                                   setSelectedEmployee(emp)
                                   setModalOpen(true)
                                 }}
+                                aria-label={`Chỉnh sửa ${emp.full_name}`}
                                 title="Chỉnh sửa thông tin"
-                                className="p-1.5 rounded-lg text-muted-foreground hover:text-primary hover:bg-primary/10 transition-colors"
+                                className="min-w-[36px] min-h-[36px] inline-flex items-center justify-center rounded-lg text-muted-foreground hover:text-primary hover:bg-primary/10 transition-colors"
                               >
                                 <Edit className="w-4 h-4" />
                               </button>
@@ -439,16 +431,18 @@ export default function EmployeesPage() {
                               isActive ? (
                                 <button
                                   onClick={() => handleDeactivate(emp)}
+                                  aria-label={`Ngưng hoạt động ${emp.full_name}`}
                                   title="Ngưng hoạt động (Nhân viên nghỉ việc)"
-                                  className="p-1.5 rounded-lg text-muted-foreground hover:text-rose-400 hover:bg-rose-500/10 transition-colors"
+                                  className="min-w-[36px] min-h-[36px] inline-flex items-center justify-center rounded-lg text-muted-foreground hover:text-rose-400 hover:bg-rose-500/10 transition-colors"
                                 >
                                   <UserX className="w-4 h-4" />
                                 </button>
                               ) : (
                                 <button
                                   onClick={() => handleRestore(emp)}
+                                  aria-label={`Kích hoạt lại ${emp.full_name}`}
                                   title="Kích hoạt lại nhân viên"
-                                  className="p-1.5 rounded-lg text-muted-foreground hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors"
+                                  className="min-w-[36px] min-h-[36px] inline-flex items-center justify-center rounded-lg text-muted-foreground hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors"
                                 >
                                   <RotateCcw className="w-4 h-4" />
                                 </button>
