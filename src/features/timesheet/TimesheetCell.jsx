@@ -78,7 +78,7 @@ export default function TimesheetCell({
     }
   }, [isOpen, rowType, isSunday])
 
-  // Đóng popover khi click ra ngoài
+  // Đóng popover khi click ra ngoài hoặc nhấn phím Escape
   useEffect(() => {
     function handleClickOutside(event) {
       if (
@@ -90,11 +90,19 @@ export default function TimesheetCell({
         setIsOpen(false)
       }
     }
+    function handleKeyDown(event) {
+      if (event.key === 'Escape') {
+        setIsOpen(false)
+        cellRef.current?.focus()
+      }
+    }
     if (isOpen) {
       document.addEventListener('mousedown', handleClickOutside)
+      document.addEventListener('keydown', handleKeyDown)
     }
     return () => {
       document.removeEventListener('mousedown', handleClickOutside)
+      document.removeEventListener('keydown', handleKeyDown)
     }
   }, [isOpen])
 
@@ -190,7 +198,7 @@ function getContrastTextColor(hexColor) {
     if (rowType === 'overtime') {
       if (valueHours > 0) {
         return (
-          <span className="font-semibold tabular-nums text-sky-400 text-xs print-cell-value">
+          <span className="font-semibold tabular-nums text-sky-600 dark:text-sky-400 text-xs print-cell-value">
             {valueHours}
           </span>
         )
@@ -201,14 +209,20 @@ function getContrastTextColor(hexColor) {
     return null
   }
 
+  const cellAriaLabel = `${employeeName || 'Nhân viên'} — Ngày ${String(day).padStart(2, '0')} — ${rowType === 'work' ? 'Công' : 'Tăng ca'}: ${leaveCode ? leaveCode : (valueHours > 0 ? `${valueHours} giờ` : 'Trống')}`
+
   return (
     <div className="relative w-full h-full">
-      <div
+      <button
+        type="button"
         ref={cellRef}
+        disabled={!canEdit}
+        aria-label={cellAriaLabel}
+        aria-expanded={isOpen}
         onClick={() => {
           if (canEdit) setIsOpen(!isOpen)
         }}
-        className={`w-full h-8 print:h-[18px] flex items-center justify-center text-center select-none transition-colors ${
+        className={`w-full h-8 print:h-[18px] flex items-center justify-center text-center select-none transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:z-10 ${
           canEdit ? 'cursor-pointer hover:ring-2 hover:ring-primary/60' : 'cursor-default'
         } ${
           isSunday 
@@ -217,7 +231,7 @@ function getContrastTextColor(hexColor) {
         }`}
       >
         {renderCellContent()}
-      </div>
+      </button>
 
       {/* Popover Chọn Nhanh khi bấm vào ô */}
       {isOpen && canEdit && (
@@ -262,8 +276,8 @@ function getContrastTextColor(hexColor) {
           {/* 1. MENU NGÀY CHỦ NHẬT - HÀNG ĐI LÀM (work - 上班) */}
           {rowType === 'work' && isSunday && (
             <div className="space-y-2.5">
-              <div className="p-2 bg-sky-500/10 border border-sky-500/30 rounded-xl text-[11px] text-sky-300 font-medium">
-                ✨ Công làm việc ngày Chủ Nhật tính vào cột <b>Tổng ngày CN</b> ở hàng <b>上班</b> này.
+              <div className="p-2 bg-sky-500/10 border border-sky-500/30 rounded-xl text-[11px] text-sky-700 dark:text-sky-300 font-medium">
+                Công làm việc ngày Chủ Nhật tính vào cột <b>Tổng ngày CN</b> ở hàng <b>上班</b> này.
               </div>
 
               {/* Nút 8h Đi làm cả ngày Chủ Nhật */}
@@ -437,12 +451,12 @@ function getContrastTextColor(hexColor) {
                 className="w-full py-2 px-3 bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 hover:border-emerald-500/50 rounded-xl text-left font-bold transition-all flex items-center justify-between group shadow-xs"
               >
                 <div className="flex items-center gap-2">
-                  <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse" />
-                  <span className="text-xs text-emerald-300 font-extrabold">
+                  <span className="w-2.5 h-2.5 rounded-full bg-emerald-500" />
+                  <span className="text-xs text-emerald-700 dark:text-emerald-300 font-extrabold">
                     8h Đi Làm Cả Ngày
                   </span>
                 </div>
-                <span className="text-[11px] font-bold px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 tabular-nums">
+                <span className="text-[11px] font-bold px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 tabular-nums">
                   8h công
                 </span>
               </button>

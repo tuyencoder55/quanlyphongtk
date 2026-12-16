@@ -119,7 +119,7 @@ export default function SupabaseStorageModal({
                 </span>
               </div>
 
-              <div className="w-full h-3 bg-slate-800/80 rounded-full overflow-hidden p-[2px] border border-border/40">
+              <div className="w-full h-3 bg-secondary rounded-full overflow-hidden p-[2px] border border-border/60">
                 <div 
                   className={`h-full rounded-full bg-gradient-to-r ${barGradient} transition-all duration-700 ease-out`}
                   style={{ width: `${Math.min(100, Math.max(1, percentUsed))}%` }}
@@ -133,14 +133,14 @@ export default function SupabaseStorageModal({
                 {isRealRpc ? (
                   <>
                     <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
-                    <span className="text-slate-300">
+                    <span className="text-foreground/80">
                       Chỉ số trực tiếp từ PostgreSQL Supabase
                     </span>
                   </>
                 ) : (
                   <>
-                    <Info className="w-4 h-4 text-cyan-400 shrink-0" />
-                    <span className="text-slate-300">
+                    <Info className="w-4 h-4 text-cyan-500 dark:text-cyan-400 shrink-0" />
+                    <span className="text-foreground/80">
                       Đang tính theo số lượng bản ghi thực tế ({stats?.totalRows || 0} dòng)
                     </span>
                   </>
@@ -230,14 +230,14 @@ export default function SupabaseStorageModal({
 
               {showSql && (
                 <div className="space-y-2 pt-2 border-t border-blue-500/20 animate-in fade-in duration-200">
-                  <div className="text-[11px] text-slate-300 space-y-1">
+                  <div className="text-[11px] text-foreground/80 space-y-1">
                     <p>1. Vào trang quản trị <strong>Supabase Dashboard</strong> dự án của bạn.</p>
                     <p>2. Chọn mục <strong>SQL Editor</strong> ở thanh menu trái rồi nhấn <strong>New query</strong>.</p>
                     <p>3. Dán đoạn mã dưới đây vào rồi bấm <strong>Run</strong>.</p>
                   </div>
 
                   <div className="relative">
-                    <pre className="p-3 bg-slate-950/80 border border-slate-800 rounded-lg text-[10px] text-slate-300 font-mono overflow-x-auto max-h-36">
+                    <pre className="p-3 bg-secondary border border-border rounded-lg text-[11px] text-foreground/90 font-mono overflow-x-auto max-h-36">
                       {SUPABASE_SQL_SCRIPT}
                     </pre>
                     <button

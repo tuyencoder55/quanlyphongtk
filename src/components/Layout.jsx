@@ -17,9 +17,12 @@ import {
   ShieldCheck,
   Layers,
   KeyRound,
-  UtensilsCrossed
+  UtensilsCrossed,
+  Sun,
+  Moon
 } from 'lucide-react'
 import toast from 'react-hot-toast'
+import lapthinhLogo from '@/assets/logo/lapthinh.png'
 import SelfChangePasswordModal from '@/features/users/SelfChangePasswordModal'
 import SupabaseStorageWidget from './SupabaseStorageWidget'
 
@@ -34,6 +37,20 @@ export default function Layout({ children }) {
   const [mobileOpen, setMobileOpen] = useState(false)
   // Modal đổi mật khẩu cá nhân
   const [changePasswordOpen, setChangePasswordOpen] = useState(false)
+  // Chuyển đổi chế độ Sáng / Tối (lưu vào localStorage)
+  const [isDark, setIsDark] = useState(() => {
+    if (typeof document === 'undefined') return true
+    return document.documentElement.classList.contains('dark')
+  })
+
+  const toggleTheme = () => {
+    const nextDark = !isDark
+    setIsDark(nextDark)
+    document.documentElement.classList.toggle('dark', nextDark)
+    try {
+      localStorage.setItem('quanlyphongtk_theme', nextDark ? 'dark' : 'light')
+    } catch {}
+  }
 
   const handleSignOut = async () => {
     try {
@@ -113,14 +130,18 @@ export default function Layout({ children }) {
         }`}
       >
         {/* Phần Logo / Brand */}
-        <div className="h-16 px-4 flex items-center justify-between border-b border-border/60">
+        <div className="h-14 px-4 flex items-center justify-between border-b border-border/60">
           <div className="flex items-center gap-3 overflow-hidden">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-600 flex items-center justify-center shadow-lg shadow-blue-500/20 text-white shrink-0">
-              <Sparkles className="w-5 h-5" />
+            <div className="w-9 h-9 rounded-xl bg-white border border-border/70 p-1 flex items-center justify-center shadow-sm shrink-0">
+              <img
+                src={lapthinhLogo}
+                alt="Logo Lập Thịnh"
+                className="w-full h-full object-contain"
+              />
             </div>
             {!collapsed && (
               <div className="flex flex-col overflow-hidden">
-                <span className="font-bold text-sm tracking-tight text-white truncate">
+                <span className="font-bold text-sm tracking-tight text-foreground truncate">
                   PHÒNG THIẾT KẾ
                 </span>
                 <span className="text-[11px] text-muted-foreground truncate">
@@ -243,14 +264,14 @@ export default function Layout({ children }) {
                   <span
                     className={`px-1.5 py-0.5 rounded text-[11px] font-semibold leading-none ${
                       isAdmin
-                        ? 'bg-amber-500/15 text-amber-400 border border-amber-500/30'
-                        : 'bg-slate-700/50 text-slate-300 border border-slate-600/40'
+                        ? 'bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30'
+                        : 'bg-secondary text-muted-foreground border border-border'
                     }`}
                   >
                     {isAdmin ? 'Admin' : 'Thành viên'}
                   </span>
                   {canEdit && !isAdmin && (
-                    <span className="px-1.5 py-0.5 rounded text-[11px] font-semibold leading-none bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+                    <span className="px-1.5 py-0.5 rounded text-[11px] font-semibold leading-none bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30">
                       Sửa
                     </span>
                   )}
@@ -304,11 +325,30 @@ export default function Layout({ children }) {
             </div>
           </div>
 
-          {/* Khu vực thông tin ngắn góc phải */}
-          <div className="flex items-center gap-2 text-xs text-muted-foreground shrink-0">
+          {/* Khu vực thông tin ngắn & Công tắc Sáng/Tối góc phải */}
+          <div className="flex items-center gap-2.5 text-xs text-muted-foreground shrink-0">
             <span className="hidden sm:inline font-medium text-foreground/80">
               {profile?.full_name || user?.user_metadata?.username || ''}
             </span>
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label={isDark ? 'Chuyển sang giao diện sáng' : 'Chuyển sang giao diện tối'}
+              title={isDark ? 'Chuyển sang nền sáng (Light Mode)' : 'Chuyển sang nền tối (Dark Mode)'}
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-secondary/80 hover:bg-secondary text-foreground border border-border/70 transition-colors cursor-pointer"
+            >
+              {isDark ? (
+                <>
+                  <Sun className="w-3.5 h-3.5 text-amber-400" />
+                  <span className="hidden sm:inline font-medium">Nền sáng</span>
+                </>
+              ) : (
+                <>
+                  <Moon className="w-3.5 h-3.5 text-blue-600" />
+                  <span className="hidden sm:inline font-medium">Nền tối</span>
+                </>
+              )}
+            </button>
           </div>
         </header>
 

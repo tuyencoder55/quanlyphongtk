@@ -57,7 +57,7 @@ export default function SupabaseStorageWidget({ collapsed = false }) {
             className="w-12 h-12 rounded-xl bg-secondary/40 hover:bg-secondary/70 border border-border/70 hover:border-cyan-500/40 flex flex-col items-center justify-center gap-0.5 transition-all group"
           >
             <Database className={`w-4 h-4 transition-transform group-hover:scale-110 ${iconGlow}`} />
-            <span className="text-[11px] font-bold text-slate-300 font-mono tabular-nums leading-none">
+            <span className="text-[11px] font-bold text-foreground font-mono tabular-nums leading-none">
               {percentUsed}%
             </span>
           </button>
@@ -80,6 +80,12 @@ export default function SupabaseStorageWidget({ collapsed = false }) {
       <div className="px-3 py-2">
         <div
           onClick={() => setModalOpen(true)}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault()
+              setModalOpen(true)
+            }
+          }}
           role="button"
           tabIndex={0}
           title="Bấm để xem chi tiết dung lượng và danh sách bảng"
@@ -102,7 +108,7 @@ export default function SupabaseStorageWidget({ collapsed = false }) {
           </div>
 
           {/* Hàng 2: Thanh tiến trình */}
-          <div className="w-full h-1.5 bg-slate-800/80 rounded-full overflow-hidden p-[1px] mb-2 border border-border/40">
+          <div className="w-full h-1.5 bg-secondary rounded-full overflow-hidden p-[1px] mb-2 border border-border/60">
             <div
               className={`h-full rounded-full bg-gradient-to-r ${barGradient} transition-all duration-700 ease-out`}
               style={{ width: `${Math.min(100, Math.max(1.5, percentUsed))}%` }}

@@ -325,12 +325,12 @@ export default function EmployeesPage() {
                       {/* Bộ phận */}
                       <td className="py-3.5 px-4 text-center">
                         {(emp.department || 'TK') === 'CTP' ? (
-                          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold bg-purple-500/15 text-purple-300 border border-purple-500/30">
-                            <span>🖨️ CTP</span>
+                          <span className="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-bold bg-purple-500/15 text-purple-700 dark:text-purple-300 border border-purple-500/30">
+                            CTP
                           </span>
                         ) : (
-                          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold bg-blue-500/15 text-blue-300 border border-blue-500/30">
-                            <span>🎨 Thiết Kế</span>
+                          <span className="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-bold bg-blue-500/15 text-blue-700 dark:text-blue-300 border border-blue-500/30">
+                            Thiết Kế
                           </span>
                         )}
                       </td>
@@ -393,11 +393,11 @@ export default function EmployeesPage() {
                       <td className="py-3.5 px-4 text-center">
                         <span
                           className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold ${isActive
-                              ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30'
-                              : 'bg-slate-700/40 text-slate-400 border border-slate-600/40'
+                              ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30'
+                              : 'bg-secondary text-muted-foreground border border-border'
                             }`}
                         >
-                          <span className={`w-1.5 h-1.5 rounded-full ${isActive ? 'bg-emerald-400' : 'bg-slate-400'}`} />
+                          <span className={`w-1.5 h-1.5 rounded-full ${isActive ? 'bg-emerald-500' : 'bg-muted-foreground'}`} />
                           {isActive ? 'Đang làm việc' : 'Đã nghỉ việc'}
                         </span>
                       </td>

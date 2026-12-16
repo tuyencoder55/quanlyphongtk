@@ -319,10 +319,10 @@ export default function TimesheetGrid({
                       })}
 
                       {/* Tổng Hàng 1: Ngày thường & Ngày CN */}
-                      <td className="col-total-w border-r border-border/80 px-1 text-center font-bold tabular-nums text-rose-300 bg-rose-500/10 print-total-weekday-cell text-xs print:text-[6.5pt]">
+                      <td className="col-total-w border-r border-border/80 px-1 text-center font-bold tabular-nums text-rose-700 dark:text-rose-300 bg-rose-500/10 print-total-weekday-cell text-xs print:text-[6.5pt]">
                         {totals.workWeekday > 0 ? totals.workWeekday : 0}
                       </td>
-                      <td className="col-total-s px-1 text-center font-bold tabular-nums text-sky-300 bg-sky-500/10 print-total-sunday-cell text-xs print:text-[6.5pt]">
+                      <td className="col-total-s px-1 text-center font-bold tabular-nums text-sky-700 dark:text-sky-300 bg-sky-500/10 print-total-sunday-cell text-xs print:text-[6.5pt]">
                         {totals.workSunday > 0 ? totals.workSunday : 0}
                       </td>
                     </tr>
@@ -363,10 +363,10 @@ export default function TimesheetGrid({
                       })}
 
                       {/* Tổng Hàng 2: Tăng ca thường & Tăng ca CN */}
-                      <td className="col-total-w border-r border-border/80 px-1 text-center font-bold tabular-nums text-rose-300 bg-rose-500/10 print-total-weekday-cell text-xs print:text-[6.5pt]">
+                      <td className="col-total-w border-r border-border/80 px-1 text-center font-bold tabular-nums text-rose-700 dark:text-rose-300 bg-rose-500/10 print-total-weekday-cell text-xs print:text-[6.5pt]">
                         {totals.otWeekday > 0 ? totals.otWeekday : 0}
                       </td>
-                      <td className="col-total-s px-1 text-center font-bold tabular-nums text-sky-300 bg-sky-500/10 print-total-sunday-cell text-xs print:text-[6.5pt]">
+                      <td className="col-total-s px-1 text-center font-bold tabular-nums text-sky-700 dark:text-sky-300 bg-sky-500/10 print-total-sunday-cell text-xs print:text-[6.5pt]">
                         {totals.otSunday > 0 ? totals.otSunday : 0}
                       </td>
                     </tr>

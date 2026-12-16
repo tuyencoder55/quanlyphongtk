@@ -46,6 +46,8 @@ export default function TimesheetPage() {
   const [leaveTypes, setLeaveTypes] = useState([])
   const [loading, setLoading] = useState(true)
   const [creating, setCreating] = useState(false)
+  const [filling, setFilling] = useState(false)
+  const [syncStatus, setSyncStatus] = useState('idle') // 'idle' | 'saving' | 'saved'
   const [showLeaveConfigModal, setShowLeaveConfigModal] = useState(false)
 
   // Danh sách ngày trong tháng đang chọn
@@ -148,6 +150,7 @@ export default function TimesheetPage() {
     })
 
     // 2. Gửi request lưu vào Supabase ngầm
+    setSyncStatus('saving')
     try {
       const savedData = await updateTimesheetCell(cellPayload)
       // Cập nhật lại ID thật từ database nếu trước đó là id tạm
@@ -160,7 +163,9 @@ export default function TimesheetPage() {
           )
         )
       }
+      setSyncStatus('saved')
     } catch (err) {
+      setSyncStatus('idle')
       toast.error('Lỗi khi lưu ô chấm công: ' + err.message)
       // Hoàn tác nếu lỗi
       loadPeriod()
@@ -258,6 +263,7 @@ export default function TimesheetPage() {
       return
     }
 
+    setFilling(true)
     try {
       const updates = []
       days.forEach((d) => {
@@ -296,6 +302,8 @@ export default function TimesheetPage() {
       loadPeriod()
     } catch (err) {
       toast.error('Lỗi: ' + err.message)
+    } finally {
+      setFilling(false)
     }
   }
 
@@ -362,13 +370,30 @@ export default function TimesheetPage() {
         <div className="flex flex-wrap items-center gap-2">
           {period ? (
             <>
+              {/* Trạng thái đồng bộ Cloud khi vừa chấm công */}
+              {canEdit && syncStatus !== 'idle' && (
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-secondary/70 border border-border/60 text-xs font-medium">
+                  {syncStatus === 'saving' ? (
+                    <>
+                      <Loader2 className="w-3.5 h-3.5 animate-spin text-primary" />
+                      <span className="text-muted-foreground">Đang lưu...</span>
+                    </>
+                  ) : (
+                    <>
+                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+                      <span className="text-emerald-700 dark:text-emerald-400">Đã lưu Cloud</span>
+                    </>
+                  )}
+                </span>
+              )}
+
               {/* Nút In ấn trực tiếp web */}
               <button
                 onClick={handlePrint}
                 title="In biểu mẫu trực tiếp ra máy in hoặc lưu PDF khổ A4 ngang"
                 className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-secondary/80 hover:bg-secondary text-foreground border border-border/60 hover:border-primary/50 transition-all shadow-sm"
               >
-                <Printer className="w-4 h-4 text-blue-400" />
+                <Printer className="w-4 h-4 text-blue-600 dark:text-blue-400" />
                 <span>In Biểu Mẫu (A4)</span>
               </button>
 
@@ -376,9 +401,9 @@ export default function TimesheetPage() {
               <button
                 onClick={handleExportExcel}
                 title="Xuất biểu chấm công ra file Excel (.xlsx) chuẩn khổ in A4 ngang"
-                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/30 hover:border-emerald-500/50 transition-all shadow-sm"
+                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 hover:border-emerald-500/50 transition-all shadow-sm"
               >
-                <FileSpreadsheet className="w-4 h-4 text-emerald-400" />
+                <FileSpreadsheet className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
                 <span>Xuất Excel ({departmentInfo.code})</span>
               </button>
 
@@ -386,11 +411,16 @@ export default function TimesheetPage() {
               {canEdit && (
                 <button
                   onClick={handleFillDefault8h}
+                  disabled={filling}
                   title={`Tự động điền 8h cho toàn bộ ngày thường của ${departmentInfo.label}`}
-                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium text-muted-foreground hover:text-foreground hover:bg-secondary/60 border border-border/40 transition-all"
+                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium text-muted-foreground hover:text-foreground hover:bg-secondary/60 border border-border/50 transition-all disabled:opacity-50"
                 >
-                  <Wand2 className="w-3.5 h-3.5 text-amber-400" />
-                  <span>Điền 8h ({departmentInfo.code})</span>
+                  {filling ? (
+                    <Loader2 className="w-3.5 h-3.5 animate-spin text-amber-500" />
+                  ) : (
+                    <Wand2 className="w-3.5 h-3.5 text-amber-500 dark:text-amber-400" />
+                  )}
+                  <span>{filling ? 'Đang điền...' : `Điền 8h (${departmentInfo.code})`}</span>
                 </button>
               )}
 
@@ -399,9 +429,9 @@ export default function TimesheetPage() {
                 <button
                   onClick={() => setShowLeaveConfigModal(true)}
                   title="Thêm loại phép mới hoặc cấu hình quy tắc tính 8h công"
-                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/30 hover:border-rose-500/50 transition-all shadow-sm"
+                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-rose-500/15 hover:bg-rose-500/25 text-rose-700 dark:text-rose-300 border border-rose-500/30 hover:border-rose-500/50 transition-all shadow-sm"
                 >
-                  <SlidersHorizontal className="w-4 h-4 text-rose-400" />
+                  <SlidersHorizontal className="w-4 h-4 text-rose-600 dark:text-rose-400" />
                   <span>Cấu Hình Loại Phép</span>
                 </button>
               )}

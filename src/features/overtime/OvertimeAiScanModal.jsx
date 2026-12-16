@@ -371,7 +371,7 @@ export default function OvertimeAiScanModal({
               title="Cấu hình API Key"
               className={`p-2 rounded-xl text-xs font-medium border transition-colors flex items-center gap-1.5 ${
                 !apiKey 
-                  ? 'bg-amber-500/15 border-amber-500/40 text-amber-600 dark:text-amber-400 animate-bounce' 
+                  ? 'bg-amber-500/15 border-amber-500/40 text-amber-600 dark:text-amber-400' 
                   : 'bg-secondary/60 border-border/60 text-muted-foreground hover:text-foreground'
               }`}
             >

@@ -2,8 +2,9 @@ import React, { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useAuthStore } from '@/store/useAuthStore'
 import { supabase } from '@/lib/supabase'
-import { Eye, EyeOff, Lock, User, Sparkles, ArrowRight, Loader2 } from 'lucide-react'
+import { Eye, EyeOff, Lock, User, ArrowRight, Loader2 } from 'lucide-react'
 import toast from 'react-hot-toast'
+import lapthinhLogo from '@/assets/logo/lapthinh.png'
 
 // Chuyển username thành định dạng email nội bộ để Supabase Auth xử lý
 function toInternalEmail(username) {
@@ -73,21 +74,21 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="min-h-screen bg-background flex items-center justify-center p-4 relative overflow-hidden">
-      {/* Hiệu ứng ánh sáng nền */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-blue-600/15 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-1/4 right-1/4 w-72 h-72 bg-indigo-600/10 rounded-full blur-3xl pointer-events-none" />
-
-      <div className="w-full max-w-md relative z-10">
+    <div className="min-h-screen bg-background flex items-center justify-center p-4">
+      <div className="w-full max-w-md">
         {/* Logo & Tiêu đề */}
         <div className="text-center mb-8">
-          <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-gradient-to-tr from-blue-600 to-indigo-500 shadow-xl shadow-blue-500/25 text-white mb-4">
-            <Sparkles className="w-7 h-7" />
+          <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-white border border-border/80 p-2 shadow-sm mb-4">
+            <img
+              src={lapthinhLogo}
+              alt="Logo Công ty TNHH Bao Bì Lập Thịnh"
+              className="w-full h-full object-contain"
+            />
           </div>
-          <h1 className="text-2xl font-bold tracking-tight text-white">
+          <h1 className="text-2xl font-bold tracking-tight text-foreground">
             Bộ Phận Thiết Kế
           </h1>
-          <p className="text-sm text-blue-400 font-medium mt-0.5">
+          <p className="text-sm text-primary font-medium mt-0.5">
             Hệ thống Quản lý Chấm công & Nhân sự
           </p>
         </div>
@@ -129,7 +130,7 @@ export default function LoginPage() {
             {/* Tên đăng nhập */}
             <div>
               <label className="block text-xs font-medium text-muted-foreground mb-1.5">
-                Tên đăng nhập (Username)
+                Tên đăng nhập
               </label>
               <div className="relative">
                 <User className="w-4 h-4 text-muted-foreground absolute left-3.5 top-1/2 -translate-y-1/2" />
